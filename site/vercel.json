@@ -1,0 +1,1 @@
+{"buildCommand": "python3 build.py", "outputDirectory": "out", "installCommand": "", "framework": null, "cleanUrls": true, "trailingSlash": false}
