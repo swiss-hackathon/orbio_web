@@ -3,10 +3,12 @@
 **Organoid Response Benchmark Intelligence for Orbit**: brand identity and website for ORBIO, a Zurich space-biology startup (company in formation).
 
 Live site: <https://spaceorbio.com> (Vercel project `orbio`, team Hantsi)
+Mirror: <https://swiss-hackathon.github.io/orbio_web/> (GitHub Pages, built by `.github/workflows/pages.yml`)
 
 ## Repository layout
 
 ```
+.github/workflows/     GitHub Pages build and deploy
 site/                  The website (what Vercel deploys)
   build.py             Static-site generator: every page's text lives here
   assets/site.css      Styles (brand tokens + Helix-style surfaces)

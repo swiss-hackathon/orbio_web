@@ -3,6 +3,8 @@
 import os, shutil, pathlib
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "out"
+# Set BASE_PATH=/orbio_web when the site is served from a sub-folder (GitHub Pages project site).
+BASE = os.environ.get("BASE_PATH", "").rstrip("/")
 
 NAV = [("/platform", "Platform"), ("/science", "Science"), ("/solutions", "Solutions"),
        ("/investors", "Investors"), ("/about", "About"), ("/news", "News")]
@@ -68,6 +70,8 @@ def page(slug, title, desc, body, cur=None):
 </body>
 </html>
 '''
+    if BASE:
+        html = html.replace('href="/', f'href="{BASE}/').replace('src="/', f'src="{BASE}/')
     (OUT / f"{slug}.html").write_text(html, encoding="utf-8")
 
 def phero(eyebrow, h1, lead, img=None, btns=""):

@@ -20,6 +20,13 @@ npx vercel            # preview
 npx vercel --prod     # production (spaceorbio.com)
 ```
 
+## GitHub Pages mirror
+
+`.github/workflows/pages.yml` builds the site with `BASE_PATH=/orbio_web` on every push to
+`main` and publishes it to <https://swiss-hackathon.github.io/orbio_web/>. Canonical links
+still point to spaceorbio.com. In the repo settings, Pages → Source must be
+**GitHub Actions**. Delete the workflow if you don't want the mirror.
+
 ## DNS
 
 The domain uses Vercel nameservers. Keep the Google Workspace records (MX
