@@ -1,1 +1,85 @@
-{"v":3,"createdOnFiles":{"v":1,"at":"2026-10-29T19:30:00Z"},"title":"ORBIO Brand Identity","launch":{"view":"canvas"},"pages":[],"boards":{"Main.dc.html":{"x":0,"y":0,"w":1600,"h":1000,"title":"Logo system"},"Palette.dc.html":{"x":1680,"y":0,"w":1600,"h":1000,"title":"Colour system"},"Typography.dc.html":{"x":3360,"y":0,"w":1600,"h":1000,"title":"Typography"},"Website.dc.html":{"x":0,"y":1420,"w":1440,"h":5200,"title":"Landing page — spaceorbio.com","expand":"fill"},"Imagery.dc.html":{"x":1520,"y":1420,"w":1600,"h":1600,"title":"Imagery library"}},"order":["Main.dc.html","Palette.dc.html","Typography.dc.html","Website.dc.html","Imagery.dc.html"],"notes":{"t1":{"x":0,"y":-300,"text":"ORBIO — identity system","kind":"title1","maxW":4960},"t2":{"x":0,"y":1120,"text":"Web — landing page","kind":"title1","maxW":1440},"t3":{"x":1520,"y":1120,"text":"Imagery","kind":"title1","maxW":1600}},"designSystems":[]}
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Imagery.dc.html": {
+      "h": 1600,
+      "title": "Imagery library",
+      "w": 1600,
+      "x": 1520,
+      "y": 1420
+    },
+    "Main.dc.html": {
+      "h": 1000,
+      "title": "Logo system",
+      "w": 1600,
+      "x": 0,
+      "y": 0
+    },
+    "Palette.dc.html": {
+      "h": 1000,
+      "title": "Colour system",
+      "w": 1600,
+      "x": 1680,
+      "y": 0
+    },
+    "Typography.dc.html": {
+      "h": 1000,
+      "title": "Typography",
+      "w": 1600,
+      "x": 3360,
+      "y": 0
+    },
+    "Website.dc.html": {
+      "expand": "fill",
+      "h": 5200,
+      "title": "Landing page — spaceorbio.com",
+      "w": 1440,
+      "x": 0,
+      "y": 1420
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-10-29T19:30:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "t1": {
+      "kind": "title1",
+      "maxW": 4960,
+      "text": "ORBIO — identity system",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 1440,
+      "text": "Web — landing page",
+      "w": 240,
+      "x": 0,
+      "y": 1120
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 1600,
+      "text": "Imagery",
+      "w": 240,
+      "x": 1520,
+      "y": 1120
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Palette.dc.html",
+    "Typography.dc.html",
+    "Website.dc.html",
+    "Imagery.dc.html"
+  ],
+  "pages": [],
+  "title": "ORBIO Brand Identity"
+}
