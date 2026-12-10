@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ORBIO colour system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=Space+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#05070D}
+a{color:#9AA3B8}a:hover{color:#E9EDF5}
+</style>
+</helmet>
+<div style="width: 1600px; height: 1000px; box-sizing: border-box; padding: 48px; background: #05070D; color: #E9EDF5; font-family: 'Space Grotesk', sans-serif; display: flex; flex-direction: column; gap: 28px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #9AA3B8">COLOUR SYSTEM</span>
+<h1 style="margin: 0; font-family: 'Michroma', sans-serif; font-weight: 400; font-size: 36px; letter-spacing: 0.08em">Deep space, living signal</h1>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9AA3B8">60 · 20 · 10 · 5 · 5</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; height: 400px">
+<div style="background: #05070D; border: 1px solid #2A3352; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; gap: 6px">
+<span style="font-size: 20px; font-weight: 500">Void</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9AA3B8">#05070D · 5 7 13</span>
+<span style="font-size: 13px; color: #9AA3B8">Ground. 60% of every layout.</span>
+</div>
+<div style="background: #0B1020; border: 1px solid #2A3352; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; gap: 6px">
+<span style="font-size: 20px; font-weight: 500">Deep Orbit</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9AA3B8">#0B1020 · 11 16 32</span>
+<span style="font-size: 13px; color: #9AA3B8">Panels, cards, raised surfaces.</span>
+</div>
+<div style="background: #E9EDF5; color: #05070D; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; gap: 6px">
+<span style="font-size: 20px; font-weight: 500">Lunar</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #303850">#E9EDF5 · 233 237 245</span>
+<span style="font-size: 13px; color: #303850">Type on dark; light ground for print.</span>
+</div>
+<div style="background: #4A74FF; color: #05070D; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; gap: 6px">
+<span style="font-size: 20px; font-weight: 500">Orbit Cobalt</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">#4A74FF screen</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">#2448E0 print / on light</span>
+<span style="font-size: 13px">Signal: links, data, the lumen.</span>
+</div>
+<div style="background: #FF6B3D; color: #05070D; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; gap: 6px">
+<span style="font-size: 20px; font-weight: 500">Solar Coral</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">#FF6B3D screen</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">#D9461C print / on light</span>
+<span style="font-size: 13px">Orbit, alerts, the one hot spot.</span>
+</div>
+<div style="background: #9AA3B8; color: #05070D; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; gap: 6px">
+<span style="font-size: 20px; font-weight: 500">Stardust</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">#9AA3B8 · 154 163 184</span>
+<span style="font-size: 13px">Secondary text, captions, rules.</span>
+</div>
+</div>
+
+<div style="display: flex; height: 18px">
+<div style="flex: 60; background: #05070D; border: 1px solid #2A3352"></div>
+<div style="flex: 20; background: #0B1020; border: 1px solid #2A3352"></div>
+<div style="flex: 10; background: #E9EDF5"></div>
+<div style="flex: 5; background: #4A74FF"></div>
+<div style="flex: 5; background: #FF6B3D"></div>
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; flex: 1">
+
+<div style="background: #0B1020; border: 1px solid #1E2640; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #9AA3B8">CONTRAST ON VOID (WCAG)</span>
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span style="color: #E9EDF5">Lunar text</span><span style="font-family: 'JetBrains Mono', monospace">≈ 17 : 1</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span style="color: #9AA3B8">Stardust text</span><span style="font-family: 'JetBrains Mono', monospace">≈ 7.9 : 1</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span style="color: #FF6B3D">Solar Coral text</span><span style="font-family: 'JetBrains Mono', monospace">≈ 7.1 : 1</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span style="color: #4A74FF">Orbit Cobalt text</span><span style="font-family: 'JetBrains Mono', monospace">≈ 5.1 : 1</span></div>
+<span style="font-size: 13px; color: #9AA3B8; line-height: 1.5">On Lunar, #D9461C coral is graphics-only (≈ 3.7 : 1). Use #2448E0 for text links (≈ 5.6 : 1).</span>
+</div>
+
+<div style="background: #0B1020; border: 1px solid #1E2640; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #9AA3B8">GREYSCALE CHECK (LUMA)</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; height: 64px">
+<div style="background: #777777"></div><div style="background: #929292"></div><div style="background: #A3A3A3"></div><div style="background: #ECECEC"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA3B8">
+<span>Cobalt 119</span><span>Coral 146</span><span>Dust 163</span><span>Lunar 236</span>
+</div>
+<span style="font-size: 13px; color: #9AA3B8; line-height: 1.5">The two accents stay distinct in greyscale and for red–green colour blindness: blue vs orange, never red vs green.</span>
+</div>
+
+<div style="background: #0B1020; border: 1px solid #1E2640; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #9AA3B8">FIGURE PALETTE — MULTIOMICS DATA (NPG)</span>
+<div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; height: 64px">
+<div style="background: #E64B35"></div><div style="background: #4DBBD5"></div><div style="background: #00A087"></div><div style="background: #3C5488"></div><div style="background: #F39B7F"></div><div style="background: #8491B4"></div><div style="background: #91D1C2"></div><div style="background: #DC0000"></div><div style="background: #7E6148"></div><div style="background: #B09C85"></div>
+</div>
+<span style="font-size: 13px; color: #9AA3B8; line-height: 1.5">Charts, volcano plots and pathway figures use the NPG set on Lunar or white, so they drop straight into papers. NPG red #E64B35 sits beside Solar Coral, keeping figures on-brand.</span>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
