@@ -29,6 +29,14 @@ docs/
 
 ## Quick start
 
+For editing, run the live preview. It rebuilds on every save and reloads the browser:
+
+```bash
+python3 site/dev.py           # opens http://localhost:8000
+```
+
+To build once without live reload:
+
 ```bash
 cd site
 python3 build.py              # writes site/out/
@@ -36,6 +44,15 @@ python3 -m http.server -d out 8000
 # open http://localhost:8000  (pages are /about.html etc. locally;
 # Vercel serves them at /about thanks to cleanUrls)
 ```
+
+Run the tests before pushing (they also run on GitHub before every Pages deploy):
+
+```bash
+python3 -m unittest -v        # from the repo root
+```
+
+They build the site into a temporary folder and check links, citations, image
+sizes, page structure, copy rules, the GitHub Pages prefix and the preview server.
 
 No dependencies beyond Python 3.8+. GSAP, ScrollTrigger and Lenis load from CDNs
 (cdnjs, unpkg); fonts from Google Fonts.
