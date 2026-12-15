@@ -111,7 +111,7 @@ class CopyRules(Built):
             with self.subTest(page=name):
                 brands = [a for t, a in page.tags if a.get("class") == "brand"]
                 self.assertTrue(brands)
-                self.assertTrue(any(a.get("translate") == "no" for a in page.all("span")))
+                self.assertTrue(all(a.get("translate") == "no" for a in brands))
 
     def test_copy_placeholders_are_listed(self):
         """Not a failure: prints the [placeholder] count so nothing ships unnoticed."""
@@ -186,8 +186,13 @@ class PreviewServer(unittest.TestCase):
         self.assertEqual(get(self.url + "/no-such-page")[0], 404)
 
     def test_saving_a_change_rebuilds_the_page(self):
-        self.edit_build("Built for the teams who", "Built for the crews who")
-        self.wait_for(lambda: "Built for the crews who" in get(self.url + "/")[1])
+        self.edit_build("Human biology, machine foresight.", "Human biology, mission foresight.")
+        self.wait_for(lambda: "Human biology, mission foresight." in get(self.url + "/about")[1])
+
+    def test_saving_the_home_page_rebuilds_it(self):
+        f = self.site / "home.html"
+        f.write_text(f.read_text(encoding="utf-8").replace("One cell.<br>Four layers.", "One cell.<br>Every layer.", 1), encoding="utf-8")
+        self.wait_for(lambda: "One cell.<br>Every layer." in get(self.url + "/")[1])
 
     def test_a_broken_build_shows_the_error_and_recovers_when_fixed(self):
         self.edit_build("def build():", "def build(:")

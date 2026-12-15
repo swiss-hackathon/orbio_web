@@ -21,34 +21,48 @@ def add_image_sizes(html):
     return re.sub(r'<img (?![^>]*\bwidth=)([^>]*?src="/images/([\w-]+\.avif)")', sized, html)
 
 NAV = [("/platform", "Platform"), ("/science", "Science"), ("/solutions", "Solutions"),
-       ("/investors", "Investors"), ("/about", "About"), ("/news", "News")]
+       ("/research", "Research"), ("/investors", "Investors"), ("/about", "About")]
 
-LOGO = '''<svg viewBox="0 0 200 200" width="38" height="38" aria-hidden="true"><g transform="rotate(-22 100 100)"><path d="M8 100 A92 30 0 0 1 192 100" fill="none" stroke="#FF6B3D" stroke-width="5" opacity="0.45"/></g><circle cx="100" cy="100" r="50" fill="#05070D" stroke="#E9EDF5" stroke-width="5"/><g fill="none" stroke="#E9EDF5" stroke-width="3.5"><circle cx="134" cy="100" r="9"/><circle cx="110.5" cy="132.3" r="9"/><circle cx="72.5" cy="120" r="9"/><circle cx="72.5" cy="80" r="9"/><circle cx="110.5" cy="67.7" r="9"/></g><circle cx="100" cy="100" r="15" fill="#4A74FF"/><g transform="rotate(-22 100 100)"><path d="M192 100 A92 30 0 0 1 8 100" fill="none" stroke="#FF6B3D" stroke-width="5"/><circle cx="192" cy="100" r="10" fill="#FF6B3D"/></g></svg>'''
+WORDMARK = '<span class="w1">SPACE</span><span class="w2">ORBIO</span>'
+
+
 
 def ph(t):  # visible placeholder the founder must replace
     return f'<span class="ph">[{t}]</span>'
 
 def header(cur):
     links = "".join(f'<a href="{h}"{" aria-current=page" if h==cur else ""}>{t}</a>' for h, t in NAV)
-    mlinks = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV + [("/careers","Careers"),("/contact","Contact")])
+    mlinks = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV + [("/news","News"),("/help","Help &amp; FAQ"),("/contact","Contact")])
     cta_cur = ' aria-current=page' if cur == "/contact" else ""
     return f'''<header class="hdr"><div class="wrap">
-<a class="brand" href="/" aria-label="ORBIO home">{LOGO}<span translate="no">ORBIO</span></a>
+<a class="brand" href="/" aria-label="SPACEORBIO home" translate="no">{WORDMARK}</a>
 <nav class="nav" aria-label="Main">{links}<a class="cta" href="/contact"{cta_cur}>Contact</a></nav>
 <details class="menu"><summary>MENU</summary><div class="drop">{mlinks}</div></details>
 </div></header>'''
 
-FOOTER = f'''<footer class="ftr"><div class="wrap cols">
-<div class="stack-s"><a class="brand" href="/">{LOGO}<span translate="no">ORBIO</span></a><p class="muted" style="font-size:14px;max-width:260px">Organoid Response Benchmark Intelligence for Orbit. Zurich, Switzerland.</p></div>
-<div><h4>PRODUCT</h4><ul><li><a href="/platform">Platform</a></li><li><a href="/solutions">Solutions</a></li><li><a href="/science">Science</a></li></ul></div>
-<div><h4>COMPANY</h4><ul><li><a href="/about">About &amp; team</a></li><li><a href="/careers">Careers</a></li><li><a href="/news">News &amp; press</a></li></ul></div>
-<div><h4>INVESTORS</h4><ul><li><a href="/investors">Investor overview</a></li><li><a href="mailto:investors@spaceorbio.com">investors@spaceorbio.com</a></li></ul></div>
-<div><h4>CONTACT</h4><ul><li><a href="/contact">Contact us</a></li><li><a href="mailto:contact@spaceorbio.com">contact@spaceorbio.com</a></li></ul></div>
-</div><div class="wrap base"><span>© 2026 ORBIO · Company in formation</span><span class="mono">IMAGES ARE ILLUSTRATIONS, NOT MICROSCOPY DATA</span><span><a href="/privacy">Privacy</a> · <a href="/legal">Legal notice</a></span></div></footer>'''
+SITEMAP = [
+    ("Product", [("/platform", "Platform"), ("/science", "Science"), ("/solutions", "Solutions")]),
+    ("Research", [("/research", "Research &amp; publications"), ("/news", "News &amp; press")]),
+    ("Company", [("/about", "About &amp; team"), ("/careers", "Careers"), ("/contact", "Contact")]),
+    ("Investors", [("/investors", "Investor relations"), ("mailto:investors@spaceorbio.com?subject=Investor%20deck%20request", "Request the deck")]),
+    ("Help", [("/help", "Help &amp; FAQ"), ("/privacy", "Privacy"), ("/legal", "Legal notice")]),
+]
+FOOTER = ('''<footer class="site-foot"><nav class="sitemap" aria-label="Site">
+<div class="sm-brand"><a class="brand" href="/" aria-label="SPACEORBIO home" translate="no">''' + WORDMARK + '''</a><p>Designed on Earth. Benchmarked for orbit.</p>
+<p class="sm-mail"><a href="mailto:contact@spaceorbio.com">contact@spaceorbio.com</a><br><a href="mailto:investors@spaceorbio.com">investors@spaceorbio.com</a><br><a href="mailto:press@spaceorbio.com">press@spaceorbio.com</a></p></div>'''
+    + "".join(f'<div><h2 class="sm-h">{h}</h2><ul>' + "".join(f'<li><a href="{u}">{t}</a></li>' for u, t in links) + "</ul></div>" for h, links in SITEMAP)
+    + '''</nav><div class="sm-base"><span>Designed by SciCatalyst Studios</span><span>Images are illustrations</span></div></footer>''')
+
+def finish(slug, html):
+    """Sizes images, adds the sub-folder prefix when needed and writes out/<slug>.html."""
+    html = add_image_sizes(html)
+    if BASE:
+        html = html.replace('href="/', f'href="{BASE}/').replace('src="/', f'src="{BASE}/')
+    (OUT / f"{slug}.html").write_text(html, encoding="utf-8")
 
 def page(slug, title, desc, body, cur=None):
-    full = f"{title} · ORBIO" if slug != "index" else "ORBIO — Organoid Response Benchmark Intelligence for Orbit"
-    url = "https://spaceorbio.com" + ("" if slug == "index" else "/" + slug)
+    full = f"{title} · SPACEORBIO"
+    url = f"https://spaceorbio.com/{slug}"
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -72,7 +86,7 @@ def page(slug, title, desc, body, cur=None):
 <link rel="stylesheet" href="/assets/site.css">
 <script>try{{if(sessionStorage.getItem('orbio-t'))document.documentElement.classList.add('is-entering')}}catch(e){{}}setTimeout(function(){{document.documentElement.classList.remove('is-entering')}},2600)</script>
 </head>
-<body class="{'home' if slug == 'index' else 'sub'}">
+<body class="sub">
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 {header(cur)}
@@ -88,10 +102,7 @@ def page(slug, title, desc, body, cur=None):
 </body>
 </html>
 '''
-    html = add_image_sizes(html)
-    if BASE:
-        html = html.replace('href="/', f'href="{BASE}/').replace('src="/', f'src="{BASE}/')
-    (OUT / f"{slug}.html").write_text(html, encoding="utf-8")
+    finish(slug, html)
 
 def phero(eyebrow, h1, lead, img=None, btns=""):
     bg = f'<img class="bg" src="/images/{img}" alt="" fetchpriority="high">' if img else ""
@@ -120,102 +131,12 @@ def build():
     shutil.copytree(ROOT / "images", OUT / "images")
     shutil.copy(ROOT / "favicon.svg", OUT / "favicon.svg")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://spaceorbio.com/sitemap.xml\n")
-    slugs = ["", "platform", "science", "solutions", "investors", "about", "careers", "news", "contact", "privacy", "legal"]
+    slugs = ["", "platform", "science", "solutions", "research", "investors", "about", "careers", "news", "help", "contact", "privacy", "legal"]
     sm = "".join(f"<url><loc>https://spaceorbio.com/{s}</loc></url>" for s in slugs)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
 
-    JOURNEY = [
-        ("01", "Human cells", "orbio-07.avif", "Start from human biology", "Patient-derived and stem-cell lines are the starting material.", "CELL", "1 g", "GROUND LAB", "—"),
-        ("02", "Organoids", "orbio-06.avif", "Grow tissue in 3D", f"Organoids keep tissue architecture that flat cultures lose{cite('lancaster')}.", "TISSUE", "1 g", "GROUND LAB", "—"),
-        ("03", "Orbit", "orbio-05.avif", "Send it to orbit", f"Microgravity has been reported to change cell death in many systems{cite('prasad')}.", "ORBIT", "µg", "SPACEFLIGHT", "—"),
-        ("04", "Bulk RNA-seq", "orbio-01.avif", "Read the transcriptome", f"Bulk RNA-seq is the data spaceflight studies already return{cite('osdr')}.", "GENOME", "µg", "RETURNED", "TRANSCRIPTOME"),
-        ("05", "Prediction", "orbio-03.avif", "Benchmark the response", "ORBIO scores each tissue’s cell-death response, before the next sample flies.", "CREW", "µg → 1 g", "IN SILICO", "CELL-DEATH SCORE"),
-    ]
-    j_imgs = "".join(f'<img class="j-img" src="/images/{im}" alt="" loading="lazy">' for _, _, im, *_ in JOURNEY)
-    j_idx = "".join(f'<li>{n} · {lab}</li>' for n, lab, *_ in JOURNEY)
-    j_steps = "".join(f'<div class="j-step" data-scale="{sc}" data-g="{g}" data-env="{env}" data-data="{dat}"><span class="num">{n} / 05</span><h3>{h}</h3><p>{p}</p></div>' for n, lab, im, h, p, sc, g, env, dat in JOURNEY)
-    j_list = "".join(f'<article><span class="num">{n} · {lab.upper()}</span><img src="/images/{im}" alt="" loading="lazy"><h3>{h}</h3><p class="muted">{p}</p></article>' for n, lab, im, h, p, *_ in JOURNEY)
-    reel_main = "".join(f'<img src="/images/{f}" alt=""{" fetchpriority=high" if i == 0 else " loading=lazy"}>' for i, f in enumerate(["orbio-05.avif", "orbio-06.avif", "orbio-01.avif", "orbio-03.avif", "orbio-07.avif", "orbio-02.avif"]))
-    reel_thumb = "".join(f'<img src="/images/{f}" alt="" loading="lazy">' for f in ["orbio-06.avif", "orbio-01.avif", "orbio-04.avif"])
-    STEPS = [
-        ("01", "Ingest", "Bulk RNA-seq in", "Counts or FASTQ from flight, ground-control or simulated-microgravity samples. No spatial assay needed.", "orbio-07.avif", "left"),
-        ("02", "Harmonise", "Align to reference data", f"QC, normalisation and batch handling against public spaceflight data such as NASA OSDR{cite('osdr')}.", "orbio-02.avif", "right"),
-        ("03", "Model", "Run the virtual organoid", "The twin estimates how the tissue’s cell-death programmes shift under each condition.", "orbio-06.avif", "left"),
-        ("04", "Benchmark", "Get one comparable score", "A cell-death score with confidence and the pathways behind it, comparable across missions.", "orbio-03.avif", "right"),
-    ]
-    tl_steps = "".join(f'<div class="tl-step"><div class="media-w" data-dir="{"right" if d == "left" else "left"}"><img src="/images/{im}" alt="" loading="lazy"></div><div class="tx" data-dir="{d}"><span class="num">{n} · {k.upper()}</span><h3>{h}</h3><p>{p}</p></div></div>' for n, k, h, p, im, d in STEPS)
-    WHO = [
-        ("Payload developers", "Qualify an organoid assay before it is integrated into flight hardware.", "orbio-05.avif"),
-        ("Space agencies", "Put cell-death responses from different missions, durations and tissues on one scale.", "orbio-04.avif"),
-        ("Biopharma", "Use spaceflight stress as a model of tissue vulnerability, and choose which experiments to fly.", "orbio-01.avif"),
-        ("Academic labs", "Re-analyse your own or public bulk RNA-seq with a consistent cell-death read-out.", "orbio-03.avif"),
-    ]
-    sl_imgs = "".join(f'<img src="/images/{im}" alt="" loading="lazy">' for _, _, im in WHO)
-    sl_items = "".join(f'<div class="sl-item"><span class="n">0{i+1}</span><div><h3>{h}</h3><p>{p}</p></div></div>' for i, (h, p, _) in enumerate(WHO))
-    home = f'''
-<section class="hx">
-<div class="hx-card">
-<div class="reel" data-reel="5">{reel_main}</div>
-<button class="reel-toggle" type="button" aria-pressed="false" aria-label="Pause background slideshow" hidden><span class="i-pause" aria-hidden="true">❚❚</span><span class="i-play" aria-hidden="true">▶</span></button>
-<h1 class="hx-title" aria-label="ORBIO" translate="no">ORBIO</h1>
-<ul class="hx-feats"><li>Bulk RNA-seq native</li><li>Virtual organoid twin</li><li>Cell-death benchmark</li><li>Pre-flight scenarios</li><li>Built in Zurich</li></ul>
-<div class="hx-copy">
-<p>Know how human tissue responds to spaceflight, <span>before it leaves the ground. A virtual organoid that predicts cell death from bulk RNA-seq.</span></p>
-<div class="btns"><a class="btn coral" href="/contact">Request early access</a><a class="btn ghost" href="/platform">See the platform</a></div>
-<span class="mono muted">© 2026 ORBIO · ZURICH</span>
-</div>
-<div class="hx-thumb"><div class="reel" data-reel="3.5">{reel_thumb}</div><span class="lab">ORB/TWIN-01</span></div>
-</div>
-</section>
-
-<section class="fill-sec" aria-label="Designed on Earth, benchmarked for orbit"><div class="fill-sticky"><p class="fill-text">Designed on Earth. Benchmarked for orbit.</p></div></section>
-
-<section class="wrap sec stack" style="gap:48px">
-<div class="stack center"><span class="eyebrow">The problem</span><h2 style="max-width:900px">Biology in orbit is <em>rare, expensive</em> and hard to repeat.</h2></div>
-<div class="grid">
-<div class="card"><span class="num">_01</span><h3>Few flight slots</h3><p>Each experiment competes for limited crew time, upmass and on-orbit hardware. A failed assay can mean waiting for the next mission.</p></div>
-<div class="card"><span class="num">_02</span><h3>Tissue responds</h3><p>Microgravity has been reported to change apoptosis across many cell and tissue types{cite("prasad")}, and organoids flown on the ISS behave differently from ground controls{cite("marotta")}.</p></div>
-<div class="card"><span class="num">_03</span><h3>Data is underused</h3><p>Public spaceflight omics now exist at scale{cite("osdr","soma")}, but turning them into a go/no-go decision for a payload is still manual.</p></div>
-</div></section>
-
-<section class="journey" aria-label="From cell to orbit">
-<div class="j-stage" aria-hidden="true">{j_imgs}<div class="j-dim"></div>
-<div class="j-ui">
-<div class="j-idx-w"><span class="j-fill"></span><ol class="j-idx">{j_idx}</ol></div>
-<div class="j-copy">{j_steps}</div>
-<div class="j-hud"><div><b>PROGRESS</b><span class="j-pct">000</span></div><div><b>SCALE</b><span data-hud="scale">CELL</span></div><div><b>GRAVITY</b><span data-hud="g">1 g</span></div><div><b>ENVIRONMENT</b><span data-hud="env">GROUND LAB</span></div><div><b>DATA</b><span data-hud="data">—</span></div></div>
-</div></div>
-<div class="j-list"><div class="wrap" style="padding-top:56px"><span class="kicker">From cell to orbit</span></div>{j_list}</div>
-</section>
-
-<section class="wrap sec stack" style="gap:64px">
-<div class="stack center"><span class="kicker">How it works</span><h2>From returned data to a <em class="b">flight decision</em>.</h2><p class="lead">Four steps turn a bulk RNA-seq dataset into a benchmark a mission team can act on.</p></div>
-<div class="tl"><span class="tl-line"></span><span class="tl-fill"></span><span class="tl-dot"></span>{tl_steps}</div>
-<div class="center stack"><a class="btn ghost" href="/platform">Explore the platform</a></div>
-</section>
-
-<section class="band"><div class="wrap sec stack" style="gap:24px">
-<div class="stack-s"><span class="eyebrow">Who it’s for</span><h2>Built for the teams who <em>fly biology</em>.</h2></div>
-<div class="sl"><div class="sl-media">{sl_imgs}</div><div class="sl-list">{sl_items}</div></div>
-</div></section>
-
-<section class="wrap sec">
-<div class="aud">
-<a class="gcard" href="/solutions"><img src="/images/orbio-06.avif" alt="" loading="lazy"><span class="kicker">For clients</span><h3>Start a pilot benchmark</h3><p>One dataset, one report, a review call with our team.</p><span class="mono">SOLUTIONS →</span></a>
-<a class="gcard coral" href="/investors"><img src="/images/orbio-04.avif" alt="" loading="lazy"><span class="eyebrow">For investors</span><h3>Back the space-biology data layer</h3><p>Our thesis, company snapshot and milestones.</p><span class="mono">INVESTORS →</span></a>
-</div></section>
-
-<section class="wrap sec-tight stack" style="gap:28px">
-<span class="kicker">Where we are</span>
-<div class="grid-tight">
-<div class="stat"><span class="mono" style="font-size:26px">{ph("N")}</span><span class="muted">Tissue types modelled</span></div>
-<div class="stat"><span class="mono" style="font-size:26px">{ph("N")}</span><span class="muted">Spaceflight datasets analysed</span></div>
-<div class="stat"><span class="mono" style="font-size:26px" data-count="5">5</span><span class="muted">Team members</span></div>
-<div class="stat"><span class="mono" style="font-size:26px;color:var(--coral)">Pre-seed</span><span class="muted">Company in formation, Zurich</span></div>
-</div></section>
-{cta("Flying organoids? <em>Benchmark them first.</em>", "We’re talking with early partners across space agencies, payload developers and biopharma. Tell us about your mission.", "Talk to us")}
-'''
-    page("index", "Home", "ORBIO is a virtual organoid model that predicts cell-death response from bulk RNA-seq, so mission teams can benchmark biology before a sample flies.", home, "/")
+    # The home page is a hand-built scroll story in home.html; it shares the footer with every other page.
+    finish("index", (ROOT / "home.html").read_text(encoding="utf-8").replace("<!--SITE-FOOTER-->", FOOTER))
 
     plat = phero("Platform", "From returned transcriptomes to a flight decision.",
         "ORBIO turns bulk RNA-seq from organoids and tissues into a benchmarked prediction of regulated cell death, for each tissue and each spaceflight condition.", "orbio-06.avif",
@@ -319,6 +240,35 @@ def build():
 '''
     page("solutions", "Solutions", "ORBIO for payload developers, space agencies, biopharma and academic labs: use cases, engagement models and FAQ.", sol, "/solutions")
 
+    res = phero("Research &amp; publications", "Reading how space changes human cells.",
+        "ORBIO’s research asks one question across many datasets: when a human tissue goes to orbit, what changes in its RNA, proteins, metabolites and epigenetic marks, and can we predict it?", "orbio-01.avif")
+    res_refs = "".join(f'<li>{t} <a href="https://doi.org/{d}">doi:{d}</a></li>' for k, t, d in REFS)
+    res += f'''
+<section class="wrap sec stack" style="gap:40px">
+<div class="stack-s"><span class="kicker">Research focus</span><h2>Three questions we work on.</h2></div>
+<div class="grid">
+<div class="card"><span class="tag">01 · Integration</span><h3>One view of many layers</h3><p>How to learn transcriptome, proteome, metabolome and epigenome data together, so a change in one layer explains a change in another.</p></div>
+<div class="card"><span class="tag">02 · Comparison</span><h3>Missions on one scale</h3><p>How to compare experiments flown on different missions, tissues and durations, and separate the effect of spaceflight from batch and lab effects.</p></div>
+<div class="card"><span class="tag c">03 · Prediction</span><h3>Before the sample flies</h3><p>How well a tissue’s response can be forecast from ground data, and how to report the uncertainty honestly.</p></div>
+</div></section>
+<section class="band"><div class="wrap sec stack" style="gap:28px">
+<div class="stack-s"><span class="kicker">ORBIO publications</span><h2>Our work, as it is released.</h2></div>
+<ul class="list">
+<li><span><span class="mono muted">{ph("YEAR")}</span><br><b>{ph("Title of first preprint or paper")}</b><br><span class="muted">{ph("Authors · venue · link")}</span></span></li>
+</ul>
+<p class="muted" style="font-size:15px">We have not published results yet. Preprints, posters and benchmark reports will be listed here first.</p>
+</div></section>
+<section class="wrap sec stack" style="gap:28px">
+<div class="stack-s"><span class="kicker">Open data we build on</span><h2>Spaceflight biology is an open field.</h2><p class="lead">Public spaceflight omics from NASA’s Open Science Data Repository{cite("osdr")}, the NASA Twins Study{cite("twins")} and the SOMA atlas{cite("soma")} make a shared model possible.</p></div>
+</section>
+<section class="band"><div class="wrap sec stack" style="gap:28px">
+<span class="kicker">Key literature</span>
+<ol class="refs">{res_refs}</ol>
+</div></section>
+{cta("Working on spaceflight omics?", "We’re glad to compare notes, share benchmarks and collaborate on datasets.", "Collaborate with us")}
+'''
+    page("research", "Research &amp; publications", "ORBIO research on multiomics in spaceflight: focus areas, publications, open data and key literature.", res, "/research")
+
     inv = phero("Investors", "The data layer for biology in space.",
         "ORBIO is building the benchmark that tells mission teams how human tissue will respond to spaceflight. We are a pre-seed company in formation in Zurich.", "orbio-04.avif",
         '<div class="btns"><a class="btn coral" href="mailto:investors@spaceorbio.com?subject=ORBIO%20investor%20deck%20request">Request the deck</a><a class="btn ghost" href="/science">Read the science</a></div>')
@@ -396,24 +346,15 @@ def build():
     page("about", "About &amp; team", "ORBIO’s mission, team and values. A Zurich space-biology startup in formation.", about, "/about")
 
     car = phero("Careers", "Help us model life beyond Earth.", "ORBIO is a small team in Zurich working where cell biology, machine learning and spaceflight meet.", "orbio-02.avif")
-    car += f'''
-<section class="wrap sec stack" style="gap:28px">
+    car += '''
+<section class="wrap sec stack" style="gap:28px;max-width:900px">
 <span class="kicker">Open roles</span>
-<ul class="list">
-<li><span><b>{ph("Computational biologist · RNA-seq")}</b><br><span class="muted">Zurich / hybrid · {ph("Full-time")}</span></span><a class="mono" href="mailto:careers@spaceorbio.com?subject=Application">APPLY<span class="vh"> for computational biologist role</span> <span aria-hidden="true">→</span></a></li>
-<li><span><b>{ph("ML engineer · biological models")}</b><br><span class="muted">Zurich / remote · {ph("Full-time")}</span></span><a class="mono" href="mailto:careers@spaceorbio.com?subject=Application">APPLY<span class="vh"> for ML engineer role</span> <span aria-hidden="true">→</span></a></li>
-<li><span><b>Open application</b><br><span class="muted">Tell us what you’d build</span></span><a class="mono" href="mailto:careers@spaceorbio.com?subject=Open%20application">APPLY<span class="vh"> for open application</span> <span aria-hidden="true">→</span></a></li>
-</ul></section>
-<section class="band"><div class="wrap sec stack" style="gap:32px">
-<span class="kicker">Working at ORBIO</span>
-<div class="grid">
-<div class="card"><h3>Real science</h3><p>Work on data from real missions and publish what we learn.</p></div>
-<div class="card"><h3>Small team, wide scope</h3><p>Everyone shapes the product, the science and the company.</p></div>
-<div class="card"><h3>Early equity</h3><p>{ph("Compensation / equity approach")}</p></div>
-</div></div></section>
-<section class="wrap sec-tight"><p class="muted" style="font-size:14px">Send a CV and a short note to <a href="mailto:careers@spaceorbio.com">careers@spaceorbio.com</a>. We read every application.</p></section>
+<h2>We’re not hiring right now.</h2>
+<p class="lead">The team is complete for this stage. When we open roles, they’ll be listed here first.</p>
+<p class="muted" style="font-size:15px">If you work on spaceflight biology or multiomics and would like to stay in touch, write to <a href="mailto:contact@spaceorbio.com">contact@spaceorbio.com</a>.</p>
+</section>
 '''
-    page("careers", "Careers", "Open roles at ORBIO, a Zurich space-biology startup.", car, "/careers")
+    page("careers", "Careers", "Careers at ORBIO, a Zurich space-biology startup.", car, "/careers")
 
     news = phero("News &amp; press", "Updates from the edge of orbit.", "Company news, research milestones and resources for journalists.")
     news += f'''
@@ -437,6 +378,36 @@ def build():
 '''
     page("news", "News &amp; press", "ORBIO news, press kit and brand assets.", news, "/news")
 
+    FAQ = [
+        ("About ORBIO", [
+            ("What does ORBIO do?", "Space changes the human body, right down to its cells. ORBIO is building an AI model that reads those changes in samples from spaceflight, across RNA, proteins, metabolites and epigenetic marks, so scientists can predict how a tissue will respond before the next mission flies."),
+            ("Who is ORBIO for?", "Teams that send biology to space or study its effects: payload developers, space agencies, pharma and biotech groups, and academic labs. See <a href=\"/solutions\">Solutions</a>."),
+            ("Where are you based?", "Zurich, Switzerland. ORBIO is a company in formation."),
+        ]),
+        ("The model", [
+            ("Can I try the model?", "Not yet. Model access is private during our seed round. If you have a project in mind, <a href=\"/contact\">write to us</a> and we’ll tell you what a pilot could look like."),
+            ("What data does it learn from?", "Public spaceflight omics, such as datasets in NASA’s Open Science Data Repository, and data from partners who choose to share it. See <a href=\"/research\">Research</a>."),
+            ("What happens to data I share?", "Partner data is used for your project only and is never used to train shared models without written consent."),
+            ("Is ORBIO a medical device?", "No. ORBIO is a research tool. It is not intended to diagnose or treat anyone."),
+        ]),
+        ("Investors, press and the site", [
+            ("How do I get the investor deck?", "Email <a href=\"mailto:investors@spaceorbio.com?subject=Investor%20deck%20request\">investors@spaceorbio.com</a>. We share the deck and data room on request."),
+            ("I’m a journalist. Who do I talk to?", "Write to <a href=\"mailto:press@spaceorbio.com\">press@spaceorbio.com</a>. Logos and colours are on the <a href=\"/news\">News &amp; press</a> page."),
+            ("Are the images real microscopy?", "No. All images on this site are digital illustrations, not microscopy or flight data."),
+            ("How do you handle my personal data?", "We don’t use tracking cookies. Our <a href=\"/privacy\">privacy policy</a> explains what our host and email provider process."),
+        ]),
+    ]
+    faq_html = "".join(f'<div class="stack-s"><span class="kicker">{g}</span><div>' + "".join(f'<details class="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in qs) + "</div></div>" for g, qs in FAQ)
+    hlp = phero("Help &amp; FAQ", "Questions, answered.", "The short answers to what people ask us most. Can’t find yours? Email us and a person will reply.")
+    hlp += f'''
+<section class="wrap sec stack" style="gap:56px;max-width:900px">{faq_html}</section>
+<section class="band"><div class="wrap sec-tight row" style="gap:32px;justify-content:space-between;align-items:center">
+<div class="stack-s"><span class="kicker">Still stuck?</span><h2>Ask us directly.</h2></div>
+<div class="btns"><a class="btn" href="mailto:contact@spaceorbio.com">contact@spaceorbio.com</a><a class="btn ghost" href="/contact">All contacts</a></div>
+</div></section>
+'''
+    page("help", "Help &amp; FAQ", "Answers to common questions about ORBIO, model access, data, investors and press.", hlp, "/help")
+
     con = phero("Contact", "Tell us about your mission.", "Pick the inbox that fits. We usually reply within two working days.")
     con += f'''
 <section class="wrap sec stack" style="gap:28px">
@@ -444,13 +415,13 @@ def build():
 <div class="card"><span class="tag">Partnerships &amp; pilots</span><h3>Clients</h3><p>Payload developers, agencies, pharma and labs.</p><a class="btn" href="mailto:contact@spaceorbio.com?subject=Pilot%20enquiry">contact@spaceorbio.com</a></div>
 <div class="card"><span class="tag c">Investors</span><h3>Investor relations</h3><p>Deck and data room on request.</p><a class="btn coral" href="mailto:investors@spaceorbio.com">investors@spaceorbio.com</a></div>
 <div class="card"><span class="tag">Press</span><h3>Media</h3><p>Interviews, images and background.</p><a class="btn ghost" href="mailto:press@spaceorbio.com">press@spaceorbio.com</a></div>
-<div class="card"><span class="tag">Join us</span><h3>Careers</h3><p>Roles and open applications.</p><a class="btn ghost" href="mailto:careers@spaceorbio.com">careers@spaceorbio.com</a></div>
+<div class="card"><span class="tag">Help</span><h3>Questions</h3><p>Common questions about ORBIO, answered.</p><a class="btn ghost" href="/help">Help &amp; FAQ</a></div>
 </div>
 <div class="band" style="padding:28px;border:1px solid var(--line)"><div class="stack-s"><span class="kicker">Location</span><p>Zurich, Switzerland · {ph("Postal address once registered")}</p></div></div>
 <p class="muted" style="font-size:14px">When you email us, we process your message as described in our <a href="/privacy">privacy policy</a>.</p>
 </section>
 '''
-    page("contact", "Contact", "Contact ORBIO: partnerships, investors, press and careers.", con, "/contact")
+    page("contact", "Contact", "Contact ORBIO: partnerships, investors, press and help.", con, "/contact")
 
     priv = f'''<section class="wrap sec prose">
 <span class="eyebrow">Legal</span><h1 style="font-size:clamp(34px,4vw,52px);margin:14px 0 8px">Privacy policy</h1><p class="muted">Last updated: 31 October 2026</p>

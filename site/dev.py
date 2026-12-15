@@ -12,7 +12,7 @@ OUT = ROOT / "out"
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 PORT = int(ARGS[0]) if ARGS else 8000
 OPEN_BROWSER = "--no-open" not in sys.argv
-WATCH = [ROOT / "build.py", ROOT / "favicon.svg", ROOT / "assets", ROOT / "images"]
+WATCH = [ROOT / "build.py", ROOT / "home.html", ROOT / "favicon.svg", ROOT / "assets", ROOT / "images"]
 
 version, error = 0, ""
 changed = threading.Condition()

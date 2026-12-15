@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>SPACEORBIO · AI for human biology in space</title>
+<meta name="description" content="ORBIO is building AI that reads how spaceflight changes human cells across RNA, proteins, metabolites and epigenetic marks, so scientists can predict tissue response before the next mission flies.">
+<meta property="og:title" content="SPACEORBIO · AI for human biology in space">
+<meta property="og:description" content="ORBIO is building AI that reads how spaceflight changes human cells across RNA, proteins, metabolites and epigenetic marks, so scientists can predict tissue response before the next mission flies.">
+<meta property="og:url" content="https://spaceorbio.com">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://spaceorbio.com">
+<meta name="theme-color" content="#04060B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://unpkg.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{--void:#04060B;--ink:#0A0F1C;--ice:#EEF2F8;--soft:#B9C2D3;--dust:#7E889C;--coral:#FF6B3D;--cobalt:#4A74FF;--line:rgba(238,242,248,.12);--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}
+html{background:var(--void);color:var(--ice);font-family:'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:16px;z-index:200;background:var(--ice);color:var(--void);padding:10px 16px;border-radius:99px;transform:translateY(-200%);text-decoration:none;font-weight:600}
+.skip:focus-visible{transform:none}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:150;background:var(--void);display:grid;place-items:center}
+.ld{display:flex;flex-direction:column;align-items:center;gap:22px}
+.ld-orbit{width:92px;height:92px;position:relative}
+.ld-orbit::before{content:"";position:absolute;inset:26px;border-radius:50%;border:1.5px solid var(--ice)}
+.ld-orbit::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid transparent;border-top-color:var(--coral);animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ld-count{font:500 64px/1 'JetBrains Mono',monospace;letter-spacing:-.02em}
+.ld-word{font-family:Michroma;letter-spacing:.4em;font-size:12px;color:var(--dust)}
+
+/* chrome */
+.ui{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);mix-blend-mode:difference}
+.brand{text-decoration:none}
+.chap{display:flex;gap:14px;align-items:center}
+.chap-num{font:500 13px 'JetBrains Mono',monospace}
+.chap-name{min-width:150px}
+.site-menu{position:fixed;inset:0;z-index:110;background:rgba(4,6,11,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:grid;place-items:center;padding:96px var(--pad);overscroll-behavior:contain}
+.site-menu[hidden]{display:none}
+.site-menu ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;text-align:center}
+.site-menu a{display:inline-flex;align-items:baseline;gap:16px;text-decoration:none;font-size:clamp(34px,6vw,76px);font-weight:600;letter-spacing:-.04em;line-height:1.1;transition:color .2s}
+.site-menu a .mono{color:var(--dust)}
+.site-menu a:hover,.site-menu a:focus-visible{color:var(--coral)}
+.menu-close{position:absolute;top:20px;right:var(--pad);background:none;border:1px solid var(--line);color:var(--ice);border-radius:99px;padding:9px 18px;cursor:pointer}
+.menu-btn{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:9px 18px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;cursor:pointer}
+.rail{position:fixed;left:calc(var(--pad) / 2);top:50%;height:36vh;transform:translateY(-50%);width:1px;background:var(--line);z-index:50}
+.rail span{position:absolute;left:-1px;top:0;width:3px;height:100%;background:linear-gradient(var(--cobalt),var(--coral));transform-origin:top;transform:scaleY(0)}
+.rail ol{list-style:none;margin:0;padding:0;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between}
+.rail li{width:7px;height:7px;border-radius:50%;margin-left:-3px;background:var(--void);border:1px solid var(--dust);transition:background-color .3s,border-color .3s}
+.rail li.on{background:var(--coral);border-color:var(--coral)}
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--ice);border-radius:50%;pointer-events:none;z-index:120;transition:width .3s,height .3s,margin .3s}
+.cursor.big{width:56px;height:56px;margin:-28px 0 0 -28px}
+@media (pointer:coarse){.cursor{display:none}}
+.rm .cursor{display:none}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--pad) 8vh}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,11,.35),rgba(4,6,11,0) 30%,rgba(4,6,11,.25) 55%,rgba(4,6,11,.85) 85%,var(--void) 97%)}
+.hero-in{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.mega{margin:0;font-weight:600;font-size:clamp(64px,13.5vw,220px);line-height:.86;letter-spacing:-.045em}
+.line{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
+.line>span{display:block}
+.mega em{font-style:normal;color:var(--coral)}
+#main:focus{outline:none}
+#h-hero{font-size:clamp(48px,8.5vw,140px)}
+.hero-side{display:flex;flex-direction:column;gap:18px;max-width:340px;padding-bottom:12px}
+.hero-side p{margin:0;color:var(--soft);font-size:17px;line-height:1.5}
+.cue{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;white-space:nowrap;z-index:2;color:var(--dust);display:flex;flex-direction:column;align-items:center;gap:10px}
+.cue::after{content:"";width:1px;height:40px;background:linear-gradient(var(--ice),transparent);animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:820px){.hero-in{grid-template-columns:1fr}.cue{display:none}}
+
+/* chapter 1: image opens */
+.ch-label{display:flex;gap:16px;align-items:center;color:var(--dust)}
+.ch-label b{color:var(--coral);font-weight:500}
+.fill-sec{position:relative;height:200vh;margin-top:-1px;background:radial-gradient(ellipse 70% 30% at 50% 50%,rgba(74,116,255,.12),transparent 72%)}
+.fill-sticky{position:sticky;top:0;height:100vh;display:grid;place-items:center;padding:0 var(--pad)}
+.fill-text{margin:0;font-size:clamp(36px,6vw,92px);line-height:1.08;font-weight:500;text-align:center;max-width:1100px;letter-spacing:-.01em}
+.fill-text .fw{display:inline-block;white-space:nowrap}
+.fill-text .fc{color:rgba(238,242,248,.16)}
+.rm .fill-text .fc{color:var(--c)}
+@media (max-width:899px){.fill-sec{height:160vh}}
+.team{padding:16vh var(--pad);max-width:1320px;margin:0 auto}
+.team-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.team-head h2{margin:0;font-size:clamp(34px,4.4vw,72px);line-height:.95;letter-spacing:-.04em;font-weight:600;max-width:14ch}
+.team-head p{margin:0;max-width:40ch;color:var(--soft);line-height:1.55}
+.team-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.member{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0B1222;isolation:isolate;aspect-ratio:3/4;display:flex}
+.m-photo{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 60% at 30% 20%,rgba(157,180,255,.28),transparent 60%),radial-gradient(ellipse 60% 50% at 85% 90%,rgba(255,107,61,.18),transparent 65%),linear-gradient(160deg,#1A2440,#0A0F1C 70%)}
+.m-photo .sil{position:absolute;left:50%;bottom:0;height:88%;transform:translateX(-50%);fill:#2A3a62;opacity:.85;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.member:hover .sil,.member:focus-within .sil{transform:translateX(-50%) scale(1.04)}
+.m-tag{position:absolute;top:14px;left:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dust);background:rgba(4,6,11,.55);border:1px solid var(--line);padding:5px 9px;border-radius:99px;backdrop-filter:blur(8px)}
+.m-info{margin-top:auto;width:100%;padding:48px 18px 18px;background:linear-gradient(180deg,transparent,rgba(4,6,11,.78) 55%)}
+.m-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.member h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.member .m-role{margin:6px 0 0;color:var(--coral);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.m-links{display:flex;gap:6px;flex:none}
+.m-links a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(238,242,248,.08);border:1px solid var(--line);transition:background-color .2s}
+.m-links a:hover,.m-links a:focus-visible{background:var(--coral)}
+.m-links svg{width:15px;height:15px;fill:var(--ice)}
+.m-bio{margin:0;color:var(--soft);font-size:14.5px;line-height:1.5;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease,margin .4s ease}
+.member:hover .m-bio,.member:focus-within .m-bio{max-height:8em;opacity:1;margin-top:12px}
+.member .ph{color:var(--coral)}
+@media (hover:none){.m-bio{max-height:8em;opacity:1;margin-top:12px}}
+@media (max-width:1100px){.team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* chapter 2: horizontal gallery */
+.hz{position:relative;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:12vh 0 8vh}
+.hz-head{padding:0 var(--pad) 5vh;display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.hz-head h2{margin:0;font-size:clamp(40px,6.4vw,110px);line-height:.92;letter-spacing:-.04em;font-weight:600}
+.hz-head p{margin:0;max-width:38ch;color:var(--soft);font-size:17px;line-height:1.55}
+.hz-track{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,24px);padding:0 var(--pad)}
+.layer{position:relative;aspect-ratio:3/4;max-height:58vh;border-radius:22px;overflow:hidden;flex:none;border:1px solid var(--line)}
+.layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.layer::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,11,0) 35%,rgba(4,6,11,.92))}
+.layer .tx{position:absolute;left:24px;right:24px;bottom:22px;z-index:2;display:flex;flex-direction:column;gap:8px}
+.layer .n{font:500 76px/1 'JetBrains Mono',monospace;color:transparent;-webkit-text-stroke:1px rgba(238,242,248,.55);position:absolute;top:18px;left:22px;z-index:2}
+.layer h3{margin:0;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.02em;font-weight:600}
+.layer p{margin:0;color:var(--soft);font-size:15px;line-height:1.5}
+.layer .tag{color:var(--coral)}
+@media (max-width:820px){.hz-track{grid-template-columns:1fr}.layer{max-height:none;aspect-ratio:4/5}}
+
+
+/* chapter 3: a human cell assembles */
+.model{position:relative;height:100vh;overflow:hidden;background:radial-gradient(ellipse at 64% 50%,#0D1733 0%,var(--void) 60%)}
+.model canvas{position:absolute;inset:0;width:100%;height:100%}
+.model-side{position:absolute;left:var(--pad);top:96px;bottom:7vh;width:min(36vw,460px);z-index:2;display:flex;flex-direction:column;gap:22px}
+.model-side .mono.top{color:var(--dust)}
+.model-side h2{margin:0;font-size:clamp(34px,4.4vw,72px);line-height:.95;letter-spacing:-.04em;font-weight:600}
+.private{align-self:flex-start;display:flex;align-items:center;gap:8px;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:8px 14px}
+.private::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--coral)}
+.swap{position:relative;flex:1;margin-top:auto}
+.stages,.caps{list-style:none;margin:0;padding:0;position:absolute;left:0;right:0;bottom:0;display:grid}
+.stages li{display:grid;grid-template-columns:14px 1fr;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);color:var(--dust);font-size:15px;line-height:1.4;transition:color .4s}
+.stages li i{width:9px;height:9px;border-radius:50%;background:var(--c);opacity:.3;transition:opacity .4s,box-shadow .4s}
+.stages li b{color:inherit;font-weight:500}
+.stages li.on{color:var(--ice)}.stages li.on i{opacity:1;box-shadow:0 0 14px var(--c)}
+.stages li.done{color:var(--soft)}.stages li.done i{opacity:.85}
+.caps{opacity:0;gap:0}
+.caps li{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--line);color:var(--soft);font-size:15px;line-height:1.45}
+.caps b{color:var(--ice);font-weight:500}
+.cell-labels{position:absolute;inset:0;z-index:2;pointer-events:none}
+.cell-labels span{position:absolute;left:0;top:0;display:grid;grid-template-columns:28px auto;column-gap:8px;align-items:center;white-space:nowrap;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ice);opacity:0}
+.cell-labels span::before{content:"";width:28px;height:1px;background:var(--c)}
+.cell-labels span em{font-style:normal;color:var(--c);grid-column:2}
+@media (max-width:820px){.model{height:auto;min-height:100vh;padding:96px var(--pad) 40px}.model-side{position:relative;inset:auto;width:auto}.model canvas{position:relative;height:60vh;display:block;margin-top:20px}.swap{min-height:300px}.cell-labels{display:none}}
+.rm .stages{display:none}.rm .caps{opacity:1}.rm .cell-labels span{opacity:1}
+
+/* chapter 4: why now */
+.now{padding:18vh 0 14vh;overflow:hidden}
+.marquee{display:flex;white-space:nowrap;font-size:clamp(60px,11vw,190px);font-weight:600;letter-spacing:-.045em;line-height:1}
+.marquee span{padding-right:.4em}
+.marquee .o{color:transparent;-webkit-text-stroke:1.5px rgba(238,242,248,.35)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin:12vh var(--pad) 0;border-top:1px solid var(--line)}
+.stat{padding:28px 24px 0 0;display:flex;flex-direction:column;gap:10px}
+.stat b{font:500 clamp(44px,5vw,72px)/1 'JetBrains Mono',monospace;letter-spacing:-.03em}
+.stat span{color:var(--soft);max-width:28ch;line-height:1.45}
+.ph{color:var(--coral)}
+
+/* chapter 5: join */
+.join{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;padding:16vh var(--pad);overflow:hidden}
+.join img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.join::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(4,6,11,.2),var(--void) 75%)}
+.join-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:26px}
+.join h2{margin:0;font-size:clamp(46px,8vw,140px);line-height:.9;letter-spacing:-.045em;font-weight:600}
+.join p{margin:0;max-width:52ch;color:var(--soft);font-size:18px;line-height:1.55}
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--ice);color:var(--void);text-decoration:none;font-weight:600;border-radius:99px;padding:8px 8px 8px 26px;font-size:16px;transition:background-color .3s}
+.cta i{width:44px;height:44px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-style:normal;color:var(--void);transition:transform .4s cubic-bezier(.65,0,.35,1)}
+.cta:hover{background:#fff}.cta:hover i,.cta:focus-visible i{transform:rotate(-45deg)}
+.cta.ghost{background:transparent;color:var(--ice);border:1px solid var(--line)}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.sitemap{display:grid;grid-template-columns:1.6fr repeat(5,1fr);gap:32px;padding:72px var(--pad) 48px;border-top:1px solid var(--line)}
+.sitemap .sm-h{margin:0 0 14px;color:var(--dust);font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+.sitemap ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sitemap a{color:var(--soft);text-decoration:none;transition:color .2s}
+.sitemap a:hover,.sitemap a:focus-visible{color:var(--coral)}
+.sm-brand p{margin:14px 0 0;color:var(--soft);max-width:28ch;line-height:1.5}
+.sm-brand .sm-mail{font-size:14px}.sm-brand .sm-mail a{color:var(--dust)}.site-foot{border-top:1px solid var(--line)}.sitemap{max-width:1320px;margin:0 auto;border-top:0}
+@media (max-width:980px){.sitemap{grid-template-columns:repeat(3,1fr)}.sm-brand{grid-column:1/-1}}
+@media (max-width:560px){.sitemap{grid-template-columns:repeat(2,1fr)}}
+.sm-base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px var(--pad);border-top:1px solid var(--line);color:var(--dust);font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+/* logo: Michroma, thickened for a bold look, ORBIO in coral */
+.brand{display:inline-flex;align-items:center;line-height:1;color:var(--ice);font-family:Michroma;font-size:14px;letter-spacing:.28em;-webkit-text-stroke:.7px currentColor}
+.brand .w2{color:var(--coral);-webkit-text-stroke-color:var(--coral)}
+@media (max-width:560px){.brand{font-size:11px;letter-spacing:.12em;-webkit-text-stroke-width:.5px}}
+.rm .hero-img,.rm .layer img{transform:none}
+.motion-note{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:90;display:flex;gap:12px;align-items:center;background:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 8px 8px 18px;color:var(--soft);font-size:14px}
+.motion-note button{background:var(--coral);color:var(--void);border:0;border-radius:99px;padding:8px 14px;font-weight:600;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" aria-hidden="true"><div class="ld"><div class="ld-orbit"></div><div class="ld-count">000</div><div class="ld-word">PREPARING LAUNCH</div></div></div>
+
+<header class="ui">
+  <a class="brand" href="/" aria-label="SPACEORBIO home" translate="no"><span class="w1">SPACE</span><span class="w2">ORBIO</span></a>
+  <div class="chap mono" aria-hidden="true"><span class="chap-num">00</span><span class="chap-name">Launch</span></div>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+</header>
+<nav class="rail" aria-label="Chapters"><span></span><ol><li title="Launch"></li><li title="The signal"></li><li title="Four languages"></li><li title="The model"></li><li title="Why now"></li><li title="Join"></li></ol></nav>
+<div class="cursor" aria-hidden="true"></div>
+<nav class="site-menu" id="site-menu" aria-label="Main" hidden>
+  <ul>
+    <li><a href="/platform"><span class="mono">01</span>Platform</a></li>
+    <li><a href="/science"><span class="mono">02</span>Science</a></li>
+    <li><a href="/solutions"><span class="mono">03</span>Solutions</a></li>
+    <li><a href="/research"><span class="mono">04</span>Research</a></li>
+    <li><a href="/investors"><span class="mono">05</span>Investors</a></li>
+    <li><a href="/about"><span class="mono">06</span>About</a></li>
+    <li><a href="/contact"><span class="mono">07</span>Contact</a></li>
+  </ul>
+  <button class="menu-close mono" type="button">Close</button>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="hero" id="top" data-ch="00" data-name="Launch" aria-labelledby="h-hero">
+    <img class="hero-img" src="/images/orbio-05.avif" alt="" fetchpriority="high">
+    <div class="hero-in">
+      <h1 class="mega" id="h-hero"><span class="line"><span>Life</span></span><span class="line"><span>beyond</span></span><span class="line"><span><em>gravity.</em></span></span></h1>
+      <div class="hero-side">
+        <p>Space changes the human body, right down to its cells. ORBIO is building AI that reads those changes in samples from spaceflight, so scientists can predict how a tissue will respond before the next mission flies.</p>
+      </div>
+    </div>
+    <div class="cue mono" aria-hidden="true">Scroll to begin the mission</div>
+  </section>
+
+  <section class="fill-sec" data-ch="01" data-name="Earth to orbit" aria-labelledby="h-fill">
+    <div class="fill-sticky"><h2 class="fill-text" id="h-fill">Designed on Earth. Benchmarked for orbit.</h2></div>
+    <script>
+    (function () { /* split the line into letters, each with its own colour on a coral-to-cobalt ramp */
+      var el = document.getElementById('h-fill'), txt = el.textContent, A = [255, 107, 61], B = [74, 116, 255];
+      var total = txt.replace(/ /g, '').length, k = 0;
+      el.setAttribute('aria-label', txt);
+      el.innerHTML = txt.split(' ').map(function (w) {
+        return '<span class="fw" aria-hidden="true">' + w.split('').map(function (ch) {
+          var t = k++ / Math.max(1, total - 1), col = 'rgb(' + A.map(function (a, j) { return Math.round(a + (B[j] - a) * t); }).join(',') + ')';
+          return '<span class="fc" data-col="' + col + '"' + ' style="--c:' + col + '"' + '>' + ch + '</span>';
+        }).join('') + '</span>';
+      }).join(' ');
+    })();
+    </script>
+  </section>
+
+  <section class="team" aria-labelledby="h-team">
+    <div class="team-head"><h2 id="h-team">Five people, one benchmark.</h2><p>Biologists and modellers in Zurich, building the tools that tell mission teams how human tissue will respond to space.</p></div>
+    <div class="team-grid"><article class="member"><div class="m-photo"><svg class="sil" viewBox="0 0 200 250" aria-hidden="true"><circle cx="100" cy="92" r="40"/><path d="M28 250c0-52 32-86 72-86s72 34 72 86z"/></svg><span class="m-tag mono">Photo coming</span></div><div class="m-info"><div class="m-top"><div><h3>Atreya</h3><p class="m-role mono">Founder</p></div><div class="m-links"><a href="#" aria-label="Atreya on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a><a href="#" aria-label="Email Atreya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zm2 2v.3l7 4.7 7-4.7V7zm14 2.7-7 4.6-7-4.6V17h14z"/></svg></a></div></div><p class="m-bio">Cell biologist (ETH Zurich PhD), working in proteomics, alternative splicing and computational modelling.</p></div></article><article class="member"><div class="m-photo"><svg class="sil" viewBox="0 0 200 250" aria-hidden="true"><circle cx="100" cy="92" r="40"/><path d="M28 250c0-52 32-86 72-86s72 34 72 86z"/></svg><span class="m-tag mono">Photo coming</span></div><div class="m-info"><div class="m-top"><div><h3><span class="ph">[Name]</span></h3><p class="m-role mono"><span class="ph">[Role]</span></p></div><div class="m-links"><a href="#" aria-label="this person on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a><a href="#" aria-label="Email this person"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zm2 2v.3l7 4.7 7-4.7V7zm14 2.7-7 4.6-7-4.6V17h14z"/></svg></a></div></div><p class="m-bio"><span class="ph">[One-line background]</span></p></div></article><article class="member"><div class="m-photo"><svg class="sil" viewBox="0 0 200 250" aria-hidden="true"><circle cx="100" cy="92" r="40"/><path d="M28 250c0-52 32-86 72-86s72 34 72 86z"/></svg><span class="m-tag mono">Photo coming</span></div><div class="m-info"><div class="m-top"><div><h3><span class="ph">[Name]</span></h3><p class="m-role mono"><span class="ph">[Role]</span></p></div><div class="m-links"><a href="#" aria-label="this person on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a><a href="#" aria-label="Email this person"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zm2 2v.3l7 4.7 7-4.7V7zm14 2.7-7 4.6-7-4.6V17h14z"/></svg></a></div></div><p class="m-bio"><span class="ph">[One-line background]</span></p></div></article><article class="member"><div class="m-photo"><svg class="sil" viewBox="0 0 200 250" aria-hidden="true"><circle cx="100" cy="92" r="40"/><path d="M28 250c0-52 32-86 72-86s72 34 72 86z"/></svg><span class="m-tag mono">Photo coming</span></div><div class="m-info"><div class="m-top"><div><h3><span class="ph">[Name]</span></h3><p class="m-role mono"><span class="ph">[Role]</span></p></div><div class="m-links"><a href="#" aria-label="this person on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a><a href="#" aria-label="Email this person"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zm2 2v.3l7 4.7 7-4.7V7zm14 2.7-7 4.6-7-4.6V17h14z"/></svg></a></div></div><p class="m-bio"><span class="ph">[One-line background]</span></p></div></article><article class="member"><div class="m-photo"><svg class="sil" viewBox="0 0 200 250" aria-hidden="true"><circle cx="100" cy="92" r="40"/><path d="M28 250c0-52 32-86 72-86s72 34 72 86z"/></svg><span class="m-tag mono">Photo coming</span></div><div class="m-info"><div class="m-top"><div><h3><span class="ph">[Name]</span></h3><p class="m-role mono"><span class="ph">[Role]</span></p></div><div class="m-links"><a href="#" aria-label="this person on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a><a href="#" aria-label="Email this person"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zm2 2v.3l7 4.7 7-4.7V7zm14 2.7-7 4.6-7-4.6V17h14z"/></svg></a></div></div><p class="m-bio"><span class="ph">[One-line background]</span></p></div></article></div>
+  </section>
+
+  <section class="hz" data-ch="02" data-name="Four languages" aria-labelledby="h-layers">
+    <div class="hz-head">
+      <div><p class="ch-label mono"><b>02</b> Four languages of the cell</p><h2 id="h-layers">One cell.<br>Four layers.</h2></div>
+      <p>Cells speak through several molecular layers at once. ORBIO learns all of them together, so a change in one explains a change in another.</p>
+    </div>
+    <div class="hz-track" role="list">
+      <article class="layer" role="listitem"><img src="/images/orbio-01.avif" alt="" loading="lazy"><span class="n" aria-hidden="true">01</span><div class="tx"><span class="mono tag">Transcriptome</span><h3>What the cell intends</h3><p>RNA shows which genes switch on under microgravity and radiation.</p></div></article>
+      <article class="layer" role="listitem"><img src="/images/orbio-06.avif" alt="" loading="lazy"><span class="n" aria-hidden="true">02</span><div class="tx"><span class="mono tag">Proteome</span><h3>What the cell builds</h3><p>Proteins carry out the work, and drift from what RNA predicts.</p></div></article>
+      <article class="layer" role="listitem"><img src="/images/orbio-07.avif" alt="" loading="lazy"><span class="n" aria-hidden="true">03</span><div class="tx"><span class="mono tag">Metabolome</span><h3>What the cell burns</h3><p>Metabolites reveal stress and energy shifts in real time.</p></div></article>
+      <article class="layer" role="listitem"><img src="/images/orbio-02.avif" alt="" loading="lazy"><span class="n" aria-hidden="true">04</span><div class="tx"><span class="mono tag">Epigenome</span><h3>What the cell remembers</h3><p>Chemical marks record how long the effects of spaceflight last.</p></div></article>
+    </div>
+  </section>
+
+  <section class="model" data-ch="03" data-name="The model" aria-labelledby="h-model">
+    <canvas aria-hidden="true"></canvas>
+    <div class="cell-labels" aria-hidden="true">
+      <span data-k="membrane" style="--c:#9DB4FF">Membrane <em>The boundary</em></span>
+      <span data-k="nucleus" style="--c:#B07CFF">Nucleus <em>Epigenome + RNA</em></span>
+      <span data-k="er" style="--c:#4A74FF">ER + ribosomes <em>Proteome</em></span>
+      <span data-k="mito" style="--c:#2BD67B">Mitochondria <em>Metabolome</em></span>
+      <span data-k="golgi" style="--c:#FFB547">Golgi + vesicles <em>Secretome</em></span>
+    </div>
+    <div class="model-side">
+      <p class="mono top">03 · The model</p>
+      <h2 id="h-model">One model reads the whole cell.</h2>
+      <p class="private mono">Model access is private during our seed round</p>
+      <p class="vh">As you scroll, scattered dots assemble into a human cell: membrane, nucleus, endoplasmic reticulum with ribosomes, mitochondria, Golgi and vesicles. Each part maps to an omics layer ORBIO learns from.</p>
+      <div class="swap">
+        <ol class="stages" aria-hidden="true">
+          <li style="--c:#9DB4FF"><i></i><span><b>Membrane</b> · where every signal from space arrives</span></li>
+          <li style="--c:#B07CFF"><i></i><span><b>Nucleus</b> · gene switches and memory: epigenome, transcriptome</span></li>
+          <li style="--c:#4A74FF"><i></i><span><b>ER + ribosomes</b> · where proteins are built: proteome</span></li>
+          <li style="--c:#2BD67B"><i></i><span><b>Mitochondria</b> · energy and stress: metabolome</span></li>
+          <li style="--c:#FFB547"><i></i><span><b>Golgi + vesicles</b> · what the cell sends out</span></li>
+        </ol>
+        <ul class="caps">
+          <li><b>Reads</b>Turns raw multiomics from flight and ground samples into one representation.</li>
+          <li><b>Compares</b>Puts experiments from different missions, tissues and durations on one scale.</li>
+          <li><b>Predicts</b>Forecasts how a tissue responds before the next sample flies.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="now" data-ch="04" data-name="Why now" aria-labelledby="h-now">
+    <h2 class="vh" id="h-now">Why now</h2>
+    <div class="marquee" aria-hidden="true"><div class="mq"><span>Orbit is opening</span><span class="o">Orbit is opening</span><span>Orbit is opening</span><span class="o">Orbit is opening</span></div></div>
+    <div class="stats">
+      <div class="stat"><b><span class="ph">[N]</span></b><span>public spaceflight omics datasets, ready for one model</span></div>
+      <div class="stat"><b><span class="ph">[N]</span></b><span>commercial space stations planned this decade</span></div>
+      <div class="stat"><b>4</b><span>omics layers, learned together</span></div>
+    </div>
+  </section>
+
+  <section class="join" data-ch="05" data-name="Join" aria-labelledby="h-join">
+    <img src="/images/orbio-04.avif" alt="" loading="lazy">
+    <div class="join-in">
+      <p class="ch-label mono"><b>05</b> Join the mission</p>
+      <h2 id="h-join">We’re raising<br>our seed round.</h2>
+      <p>We’re a small team in Zurich building the data layer for biology in space. Investors and early partners, we’d like to hear from you.</p>
+      <div class="ctas"><a class="cta" href="mailto:investors@spaceorbio.com?subject=Investor%20deck%20request">Request the investor deck <i aria-hidden="true">→</i></a><a class="cta ghost" href="/contact">Partner with us <i aria-hidden="true">→</i></a></div>
+    </div>
+  </section>
+</main>
+<!--SITE-FOOTER-->
+
+<script>
+(function () { /* site menu: opens over the page, Esc or Close shuts it and returns focus */
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('site-menu'), close = menu.querySelector('.menu-close');
+  function set(open) { menu.hidden = !open; if (window.orbioLenis) open ? orbioLenis.stop() : orbioLenis.start(); btn.setAttribute('aria-expanded', open); document.documentElement.style.overflow = open ? 'hidden' : ''; if (open) menu.querySelector('a').focus(); else btn.focus(); }
+  btn.addEventListener('click', function () { set(menu.hidden); });
+  close.addEventListener('click', function () { set(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) set(false); });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function () {
+  var forced = location.hash === '#motion'; try { forced = forced || sessionStorage.getItem('orbio-motion') === '1' || localStorage.getItem('orbio-motion') === '1'; } catch (e) {}
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches && !forced;
+  var loader = document.querySelector('.loader');
+  if (!window.gsap || reduce) {
+    document.documentElement.classList.add('rm'); loader.remove();
+    if (reduce) {
+      var note = document.createElement('div'); note.className = 'motion-note';
+      note.innerHTML = '<span>Your computer has animations turned off, so you’re seeing the calm version.</span><button type="button">Play animations anyway</button>';
+      note.querySelector('button').addEventListener('click', function () { try { sessionStorage.setItem('orbio-motion', '1'); localStorage.setItem('orbio-motion', '1'); } catch (e) {} location.hash = 'motion'; location.reload(); });
+      document.body.appendChild(note);
+    }
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  var lenis = new Lenis({ lerp: 0.08 }); window.orbioLenis = lenis;
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(function (t) { lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+
+  /* loader → hero */
+  var n = { v: 0 }, cnt = document.querySelector('.ld-count');
+  gsap.set('.line > span', { yPercent: 110 });
+  gsap.set('.hero-side > *', { opacity: 0, y: 30 });
+  gsap.timeline()
+    .to(n, { v: 100, duration: 1.6, ease: 'power2.inOut', onUpdate: function () { cnt.textContent = String(Math.round(n.v)).padStart(3, '0'); } })
+    .to('.ld', { opacity: 0, y: -20, duration: 0.4 })
+    .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' }, '-=0.1')
+    .fromTo('.hero-img', { scale: 1.35 }, { scale: 1.15, duration: 2, ease: 'expo.out' }, '-=0.8')
+    .to('.line > span', { yPercent: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out' }, '-=1.7')
+    .to('.hero-side > *', { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' }, '-=0.9')
+    .add(function () { loader.remove(); lenis.start(); });
+
+  /* hero parallax out */
+  gsap.to('.hero-img', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero-in', { yPercent: -30, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  /* chapter indicator + rail */
+  var num = document.querySelector('.chap-num'), name = document.querySelector('.chap-name'), dots = document.querySelectorAll('.rail li');
+  document.querySelectorAll('[data-ch]').forEach(function (s, i) {
+    ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', refreshPriority: -1, onToggle: function (st) {
+      if (!st.isActive) return;
+      gsap.fromTo([num, name], { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: 'power3.out', onStart: function () { num.textContent = s.dataset.ch; name.textContent = s.dataset.name; } });
+      dots.forEach(function (d, k) { d.classList.toggle('on', k <= i); });
+    } });
+  });
+  gsap.to('.rail span', { scaleY: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true, refreshPriority: -1 } });
+
+  /* ch1: letters fill from coral to cobalt as you scroll (as on spaceorbio.com) */
+  (function () {
+    var cs = document.querySelectorAll('.fill-text .fc'), n = cs.length;
+    gsap.fromTo('#h-fill', { y: 90, opacity: 0 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.fill-sec', start: 'top bottom', end: 'top 35%', scrub: 0.5 } });
+    var tl = gsap.timeline({ scrollTrigger: { trigger: '.fill-sec', start: 'top 55%', end: 'bottom bottom', scrub: 0.5 } });
+    cs.forEach(function (c, i) { tl.fromTo(c, { color: 'rgba(238,242,248,0.16)' }, { color: c.dataset.col, duration: 1, ease: 'none' }, i * 0.35); });
+  })();
+
+  /* team: cards rise in as the grid enters */
+  gsap.from('.member', { y: 50, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.team-grid', start: 'top 82%', once: true } });
+
+  /* ch2: the four layers rise in one by one, then hold together */
+  ScrollTrigger.matchMedia({ '(min-width: 821px)': function () {
+    gsap.timeline({ scrollTrigger: { trigger: '.hz', start: 'top top', end: '+=150%', pin: true, scrub: 0.8, anticipatePin: 1 } })
+      .from('.layer', { yPercent: 40, opacity: 0, rotate: 3, stagger: 0.3, duration: 0.6, ease: 'power3.out' })
+      .from('.layer img', { scale: 1.3, stagger: 0.3, duration: 0.8, ease: 'power2.out' }, 0)
+      .to({}, { duration: 0.6 });
+  } });
+
+
+  /* ch4: marquee tied to scroll */
+  gsap.fromTo('.mq', { xPercent: 0 }, { xPercent: -50, ease: 'none', scrollTrigger: { trigger: '.now', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.stat', { opacity: 0, y: 50, stagger: 0.12, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.stats', start: 'top 80%' } });
+
+  /* ch5 */
+  gsap.from('.join-in > *', { opacity: 0, y: 60, stagger: 0.12, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.join', start: 'top 60%' } });
+  gsap.fromTo('.join img', { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.join', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+  /* cursor */
+  var cur = document.querySelector('.cursor');
+  if (matchMedia('(pointer: fine)').matches) {
+    var qx = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' }), qy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
+    addEventListener('pointermove', function (e) { qx(e.clientX); qy(e.clientY); });
+    document.querySelectorAll('a, button, .layer').forEach(function (el) { el.addEventListener('pointerenter', function () { cur.classList.add('big'); }); el.addEventListener('pointerleave', function () { cur.classList.remove('big'); }); });
+  }
+})();
+</script>
+<script>
+(function () {
+  var rm = document.documentElement.classList.contains('rm') || !window.gsap;
+  var sec = document.querySelector('.model'), cv = sec.querySelector('canvas'), cx = cv.getContext('2d');
+  var labels = {}; sec.querySelectorAll('.cell-labels span').forEach(function (l) { labels[l.dataset.k] = l; });
+  var stagesEl = sec.querySelectorAll('.stages li'), capsEl = sec.querySelector('.caps'), stagesBox = sec.querySelector('.stages');
+  var W, H, CX, CY, S, small, last = -1;
+  function size() {
+    var d = Math.min(devicePixelRatio || 1, 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    small = W < 821; CX = small ? W / 2 : W * 0.6; CY = H * (small ? 0.5 : 0.52); S = Math.min(small ? W * 0.42 : W * 0.23, H * 0.38);
+    Object.keys(labels).forEach(function (k) { var l = labels[k]; l._h = l.offsetHeight; l._c = l.style.getPropertyValue('--c'); l._o = -1; });
+    last = -1;
+  }
+  size(); addEventListener('resize', function () { size(); if (rm) draw(1); });
+
+  /* ---- build the cell: every dot gets a target on one organelle ---- */
+  var P = [], rnd = Math.random;
+  // stage windows (fraction of the pinned scroll) and colours
+  var ST = { membrane: [0.04, 0.2, '#9DB4FF'], nucleus: [0.18, 0.36, '#B07CFF'], er: [0.34, 0.52, '#4A74FF'], mito: [0.5, 0.68, '#2BD67B'], golgi: [0.66, 0.84, '#FFB547'] };
+  function add(k, x, y, col, sz) { P.push({ k: k, tx: x, ty: y, c: col || ST[k][2], s: sz || 1.7, sx: (rnd() * 2 - 1) * 2.6, sy: (rnd() * 2 - 1) * 1.5, d: rnd(), ph: rnd() * 6.28 }); }
+  var i, a, r;
+  for (i = 0; i < 520; i++) { a = i / 520 * 6.283; r = 1 + 0.035 * Math.sin(a * 5) + 0.02 * Math.sin(a * 11); add('membrane', Math.cos(a) * r, Math.sin(a) * r * 0.8); }
+  for (i = 0; i < 260; i++) { a = i / 260 * 6.283; r = 1 + 0.04 * (rnd() - 0.5); add('membrane', Math.cos(a) * r * 0.96, Math.sin(a) * r * 0.77, '#5D7BD9', 1.2); }
+  var NX = -0.2, NY = 0.04, NR = 0.33;
+  for (i = 0; i < 300; i++) { a = i / 300 * 6.283; if (Math.sin(a * 9) > 0.92) continue; var rr = NR + (i % 2) * 0.03; add('nucleus', NX + Math.cos(a) * rr, NY + Math.sin(a) * rr); }
+  for (i = 0; i < 90; i++) { a = rnd() * 6.283; r = Math.sqrt(rnd()) * 0.085; add('nucleus', NX - 0.06 + Math.cos(a) * r, NY - 0.03 + Math.sin(a) * r, '#FF6B3D', 2.1); }
+  for (i = 0; i < 170; i++) { var cl = Math.floor(rnd() * 6), ca = cl / 6 * 6.283; a = rnd() * 6.283; r = rnd() * 0.07; add('nucleus', NX + Math.cos(ca) * 0.17 + Math.cos(a) * r, NY + Math.sin(ca) * 0.17 + Math.sin(a) * r, '#FF8A63', 1.4); }
+  for (var k = 0; k < 4; k++) { var er = NR + 0.08 + k * 0.065; for (i = 0; i < 70; i++) { a = 1.9 + i / 70 * 3.8; var w = er + 0.018 * Math.sin(a * 14 + k); add('er', NX + Math.cos(a) * w, NY + Math.sin(a) * w); if (k > 0 && i % 4 === 0) add('er', NX + Math.cos(a) * (w + 0.022), NY + Math.sin(a) * (w + 0.022), '#9DB4FF', 2.2); } }
+  [[0.52, 0.34, 0.5], [0.42, -0.42, -0.7], [-0.46, -0.5, 0.35], [0.7, -0.02, 1.45], [-0.62, 0.38, -0.4]].forEach(function (m) {
+    var ca = Math.cos(m[2]), sa = Math.sin(m[2]), rx = 0.15, ry = 0.06;
+    for (i = 0; i < 56; i++) { a = i / 56 * 6.283; var x = Math.cos(a) * rx, y = Math.sin(a) * ry; add('mito', m[0] + x * ca - y * sa, m[1] + x * sa + y * ca); }
+    for (i = 0; i < 26; i++) { var x2 = -rx * 0.8 + i / 25 * rx * 1.6, y2 = (i % 2 ? 1 : -1) * ry * 0.65; add('mito', m[0] + x2 * ca - y2 * sa, m[1] + x2 * sa + y2 * ca, '#7DF0B0', 1.3); }
+  });
+  var GX = 0.3, GY = 0.05;
+  for (k = 0; k < 5; k++) { var gr = 0.16 + k * 0.035; for (i = 0; i < 34; i++) { a = -0.85 + i / 33 * 1.7; add('golgi', GX + Math.cos(a) * gr, GY + Math.sin(a) * gr * 1.15); } }
+  [[0.58, 0.12], [0.55, -0.2], [0.36, 0.42], [0.2, -0.35], [0.74, 0.26], [0.1, 0.55], [-0.05, -0.62]].forEach(function (v, n) {
+    for (i = 0; i < 16; i++) { a = i / 16 * 6.283; add('golgi', v[0] + Math.cos(a) * 0.035, v[1] + Math.sin(a) * 0.035, n % 2 ? '#FFB547' : '#FF6B3D', 1.4); }
+  });
+  P.sort(function (m, n) { return m.c < n.c ? -1 : m.c > n.c ? 1 : 0; });
+  /* organelle point -> label row (y) in the right-hand column */
+  var anchors = { nucleus: [NX + 0.1, NY - NR + 0.01, -0.62], golgi: [0.58, -0.02, -0.22], er: [NX - 0.05, NY + NR + 0.1, 0.16], mito: [0.62, 0.38, 0.48], membrane: [0.62, 0.62, 0.8] };
+
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(v) { return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
+  var t = 0;
+  function draw(prog) {
+    t += 0.01;
+    cx.clearRect(0, 0, W, H);
+    var rot = Math.sin(t * 0.25) * 0.03 * prog, cr = Math.cos(rot), sr = Math.sin(rot);
+    var ca = -1, cf = '';
+    for (var n = 0; n < P.length; n++) {
+      var p = P[n], w = ST[p.k], span = w[1] - w[0];
+      var local = ease(clamp((prog - w[0] - p.d * span * 0.35) / (span * 0.65)));
+      var drift = 0.02 * (1 - local);
+      var sx = p.sx + Math.sin(t * 0.7 + p.ph) * drift * 4, sy = p.sy + Math.cos(t * 0.6 + p.ph) * drift * 4;
+      var jx = Math.sin(t * 1.3 + p.ph) * 0.004 * local, jy = Math.cos(t * 1.1 + p.ph) * 0.004 * local;
+      var ux = sx + (p.tx - sx) * local + jx, uy = sy + (p.ty - sy) * local + jy;
+      var X = ux * cr - uy * sr, Y = ux * sr + uy * cr;
+      var al = Math.round((0.18 + 0.75 * local) * 20) / 20, fc = local > 0.15 ? p.c : '#C3CAD9';
+      if (al !== ca) { cx.globalAlpha = al; ca = al; }
+      if (fc !== cf) { cx.fillStyle = fc; cf = fc; }
+      var z = p.s * (0.7 + 0.5 * local);
+      cx.fillRect(CX + X * S - z / 2, CY + Y * S - z / 2, z, z);
+    }
+    cx.globalAlpha = 1;
+    Object.keys(anchors).forEach(function (key) {
+      var l = labels[key]; if (!l) return; var an = anchors[key], w = ST[key];
+      var shown = rm ? 1 : clamp((prog - w[1] + 0.03) / 0.05);
+      if (shown !== l._o) { l.style.opacity = shown; l._o = shown; }
+      var ax = CX + an[0] * S, ay = CY + an[1] * S, lx = CX + 1.12 * S, ly = CY + an[2] * S;
+      var tr = 'translate(' + lx + 'px,' + (ly - l._h / 2) + 'px)'; if (tr !== l._t) { l.style.transform = tr; l._t = tr; }
+      if (shown > 0 && !small) {
+        cx.globalAlpha = 0.55 * shown; cx.strokeStyle = l._c; cx.lineWidth = 1;
+        cx.beginPath(); cx.moveTo(ax, ay); cx.lineTo(lx - 34, ly); cx.stroke();
+        cx.globalAlpha = shown; cx.fillStyle = l._c; cx.beginPath(); cx.arc(ax, ay, 2.6, 0, 6.283); cx.fill(); cx.globalAlpha = 1;
+      }
+    });
+    if (!rm) {
+      var cur = -1; Object.keys(ST).forEach(function (key, idx) { if (prog >= ST[key][0]) cur = idx; });
+      stagesEl.forEach(function (li, idx) { li.classList.toggle('on', idx === cur && prog < 0.86); li.classList.toggle('done', idx < cur || prog >= 0.86); });
+      var f = clamp((prog - 0.86) / 0.08);
+      capsEl.style.opacity = f; stagesBox.style.opacity = 1 - f;
+    }
+  }
+  if (rm) { draw(1); return; }
+  var prog = { v: 0 }, visible = false;
+  gsap.to(prog, { v: 1, ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: '+=350%', pin: true, scrub: 1, anticipatePin: 1 } });
+  // draw only while the cell is on screen (the browser's own check, so pinning can't confuse it)
+  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(cv);
+  var tick = 0;
+  gsap.ticker.add(function () { if (!visible) return; tick++; if (prog.v !== last || tick % 2 === 0) { last = prog.v; draw(prog.v); } });
+  // scroll triggers were created in two scripts; recalculate them in page order so pinned sections push later ones down
+  ScrollTrigger.sort(function (a, b) {
+    var pa = a.vars.refreshPriority || 0, pb = b.vars.refreshPriority || 0; if (pa !== pb) return pb - pa;
+    var ta = a.trigger, tb = b.trigger; if (!ta || !tb || ta === tb) return (ta ? 0 : 1) - (tb ? 0 : 1);
+    return ta.compareDocumentPosition(tb) & 4 ? -1 : 1;
+  });
+  ScrollTrigger.refresh();
+})();
+</script>
+</body>
+</html>
