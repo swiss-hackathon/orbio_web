@@ -1,0 +1,2 @@
+{"buildCommand": "echo static site", "outputDirectory": "site/web", "installCommand": "", "framework": null, "cleanUrls": true, "trailingSlash": false,
+ "headers": [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]}]}
