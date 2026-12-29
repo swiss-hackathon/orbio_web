@@ -43,5 +43,5 @@ for f in sorted(glob.glob(SRC+'/*.dc.html')):
 </html>
 '''
     open(f'{OUT}/{slug(name)}.html','w').write(page); print(name,'->',slug(name))
-shutil.copy('/home/user/orbio_web/site/favicon.svg',OUT+'/favicon.svg')
+shutil.copy('favicon.svg',OUT+'/favicon.svg')
 open(OUT+'/vercel.json','w').write('{"cleanUrls": true, "trailingSlash": false}\n')
