@@ -582,13 +582,77 @@ class FocusView {
   commit(){ this.col.p.set(this.col.tp); this.col.c.set(this.col.tc); this.up.p.set(this.up.tp); this.st.p.set(this.st.tp); this.st.c.set(this.st.tc); this.ri.p.set(this.ri.tp); this.morph = 0; }
   setLabel(g, t){ this.label.textContent = String(g + 1).padStart(2, '0') + ' · ' + FL_NAMES[t]; }
   next(){ if (this.isMorph) this.commit(); this.gen += 1; const t = this.gen % FL_NAMES.length, seed = 1001 + this.gen * 7919; this.fillTargets(flAnchors(t, seed), seed); this.setLabel(this.gen, t); this.isMorph = true; this.mt = 0; }
+  initGL(){
+    this.gl = null;
+    try {
+      const cv = document.createElement('canvas'), gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+      if (!gl) return;
+      const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+      const pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;attribute float s;attribute vec4 c;uniform vec2 R;varying vec4 vc;varying float vs;void main(){gl_Position=vec4(p.x/R.x*2.0-1.0,1.0-p.y/R.y*2.0,0.0,1.0);gl_PointSize=s+2.0;vs=s;vc=c;}'));
+      gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;uniform float L;varying vec4 vc;varying float vs;void main(){if(L>0.5){gl_FragColor=vec4(vc.rgb*vc.a,vc.a);return;}float q=length(gl_PointCoord-0.5)*(vs+2.0)/vs;if(q>0.5)discard;float al=min((1.0-smoothstep(0.24,0.5,q))*vc.a,1.0);gl_FragColor=vec4(vc.rgb*al,al);}'));
+      gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+      gl.useProgram(pr); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
+      this.gp = { p: gl.getAttribLocation(pr, 'p'), s: gl.getAttribLocation(pr, 's'), c: gl.getAttribLocation(pr, 'c'), R: gl.getUniformLocation(pr, 'R'), L: gl.getUniformLocation(pr, 'L') };
+      this.gbP = gl.createBuffer(); this.gbL = gl.createBuffer();
+      this.vP = new Float32Array((FL_STATIC + FL_RISE) * 7); this.vL = new Float32Array((FL_COL * FL_STEPS + FL_UP) * 2 * 7);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.gbP); gl.bufferData(gl.ARRAY_BUFFER, this.vP.byteLength, gl.DYNAMIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.gbL); gl.bufferData(gl.ARRAY_BUFFER, this.vL.byteLength, gl.DYNAMIC_DRAW);
+      for (const k of ['p', 's', 'c']) gl.enableVertexAttribArray(this.gp[k]);
+      cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none'; this.cv.insertAdjacentElement('afterend', cv);
+      this.gcv = cv; this.gl = gl;
+    } catch (_) { this.gl = null; }
+  }
+  drawGL(PX, PY, mu, d){
+    const gl = this.gl, gp = this.gp, W = this.W, H = this.H;
+    let nL = 0; const VL = this.vL;
+    const lv = (x, y, r, g, b, a) => { const o = nL * 7; VL[o] = x; VL[o + 1] = y; VL[o + 2] = 1; VL[o + 3] = r; VL[o + 4] = g; VL[o + 5] = b; VL[o + 6] = a; nL++; };
+    const line = (P, Cc, Ct, S, n, op, fixed) => {
+      for (let v = 0; v < n; v += 2) {
+        const m = Math.max(0, Math.min(1, (mu - S[v] * 0.22) / 0.78)), e = m * m * m * (m * (m * 6 - 15) + 10), a = op * (1 - 0.55 * Math.sin(e * Math.PI));
+        const i0 = v * 3, i1 = i0 + 3, T = P.tp, Q = P.p;
+        const x0 = Q[i0] + (T[i0] - Q[i0]) * e, y0 = Q[i0 + 1] + (T[i0 + 1] - Q[i0 + 1]) * e, z0 = Q[i0 + 2] + (T[i0 + 2] - Q[i0 + 2]) * e;
+        const x1 = Q[i1] + (T[i1] - Q[i1]) * e, y1 = Q[i1 + 1] + (T[i1 + 1] - Q[i1 + 1]) * e, z1 = Q[i1 + 2] + (T[i1 + 2] - Q[i1 + 2]) * e;
+        if (fixed) { lv(PX(x0, z0), PY(x0, y0, z0), FL_TBOT[0], FL_TBOT[1], FL_TBOT[2], a); lv(PX(x1, z1), PY(x1, y1, z1), FL_TTOP[0], FL_TTOP[1], FL_TTOP[2], a); }
+        else { lv(PX(x0, z0), PY(x0, y0, z0), Cc[i0] + (Ct[i0] - Cc[i0]) * e, Cc[i0 + 1] + (Ct[i0 + 1] - Cc[i0 + 1]) * e, Cc[i0 + 2] + (Ct[i0 + 2] - Cc[i0 + 2]) * e, a);
+          lv(PX(x1, z1), PY(x1, y1, z1), Cc[i1] + (Ct[i1] - Cc[i1]) * e, Cc[i1 + 1] + (Ct[i1 + 1] - Cc[i1 + 1]) * e, Cc[i1 + 2] + (Ct[i1 + 2] - Cc[i1 + 2]) * e, a); }
+      }
+    };
+    const C = this.col; line(C, C.c, C.tc, C.s, FL_COL * FL_STEPS * 2, 0.36, false);
+    const U = this.up; line(U, null, null, U.s, FL_UP * 2, 0.16, true);
+    let nP = 0; const VP = this.vP;
+    const pt = (x, y, D, r, g, b, a) => { const o = nP * 7; VP[o] = x; VP[o + 1] = y; VP[o + 2] = D; VP[o + 3] = r; VP[o + 4] = g; VP[o + 5] = b; VP[o + 6] = a; nP++; };
+    const S = this.st;
+    for (let i = 0; i < FL_STATIC; i++) {
+      const m = Math.max(0, Math.min(1, (mu - S.s[i] * 0.25) / 0.75)), e = m * m * m * (m * (m * 6 - 15) + 10), o = i * 3, Q = S.p, T = S.tp;
+      const x = Q[o] + (T[o] - Q[o]) * e, z = Q[o + 2] + (T[o + 2] - Q[o + 2]) * e, y = Q[o + 1] + (T[o + 1] - Q[o + 1]) * e + Math.sin(e * Math.PI) * 0.2 * (0.35 + S.s[i]);
+      if (this.dark && i < FL_CORE) { const L = (i & 3) ? 0.86 : 0.69; pt(PX(x, z), PY(x, y, z), S.size[i] * d, L, (i & 3) ? 0.89 : 0.75, (i & 3) ? 0.96 : 0.94, S.a[i] * 1.18); }
+      else pt(PX(x, z), PY(x, y, z), S.size[i] * d, S.c[o] + (S.tc[o] - S.c[o]) * e, S.c[o + 1] + (S.tc[o + 1] - S.c[o + 1]) * e, S.c[o + 2] + (S.tc[o + 2] - S.c[o + 2]) * e, S.a[i] * 1.18);
+    }
+    const R = this.ri, time = this.time;
+    for (let i = 0; i < FL_RISE; i++) {
+      const tt = (R.ph[i] + time * R.sp[i]) % 1, fade = flSmooth(0, 0.1, tt) * (1 - flSmooth(0.45, 1, tt)); if (fade < 0.01) continue;
+      const m = Math.max(0, Math.min(1, (mu - R.s[i] * 0.25) / 0.75)), e = m * m * m * (m * (m * 6 - 15) + 10), o = i * 3, Q = R.p, T = R.tp, h = tt * R.max[i];
+      const x = Q[o] + (T[o] - Q[o]) * e, z = Q[o + 2] + (T[o + 2] - Q[o + 2]) * e, y = Q[o + 1] + (T[o + 1] - Q[o + 1]) * e + h + Math.sin(e * Math.PI) * 0.26 * R.s[i];
+      let r, g, b;
+      if (R.acc[i]) { r = 0.94; g = 0.39; b = 0.19; }
+      else { const nh = Math.min(h / 1.45, 1); if (nh < 0.5) { const k = nh * 2; r = 0.16 + 0.16 * k; g = 0.25 + 0.2 * k; b = 0.54 + 0.41 * k; } else { const k = (nh - 0.5) * 2; r = 0.32 + 0.26 * k; g = 0.45 + 0.23 * k; b = 0.95 + 0.03 * k; } }
+      pt(PX(x, z), PY(x, y, z), R.size[i] * d, r, g, b, fade * (R.acc[i] ? 0.72 : 0.8) * 1.25);
+    }
+    gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(gp.R, W, H);
+    const bind = (buf, arr, n) => { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, arr.subarray(0, n * 7)); gl.vertexAttribPointer(gp.p, 2, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(gp.s, 1, gl.FLOAT, false, 28, 8); gl.vertexAttribPointer(gp.c, 4, gl.FLOAT, false, 28, 12); };
+    bind(this.gbL, VL, nL); gl.uniform1f(gp.L, 1); gl.drawArrays(gl.LINES, 0, nL);
+    bind(this.gbP, VP, nP); gl.uniform1f(gp.L, 0); gl.drawArrays(gl.POINTS, 0, nP);
+  }
   resize(){
-    const d = 1; // 3x the points: draw at 1x pixel density to keep the motion smooth
+    if (this.gl === undefined) this.initGL();
+    const d = this.gl ? Math.min(window.devicePixelRatio || 1, 2) : 1; // GPU path draws sharp; CPU fallback stays at 1x
     this.cw = Math.max(1, this.host.clientWidth); this.ch = Math.max(1, this.host.clientHeight); this.d = d;
     this.W = Math.round(this.cw * d); this.H = Math.round(this.ch * d);
     for (const c of [this.cv, this.cvA, this.off]) { c.width = this.W; c.height = this.H; }
+    if (this.gl) { this.gcv.width = this.W; this.gcv.height = this.H; this.gl.viewport(0, 0, this.W, this.H); }
     this.small.width = Math.max(1, Math.round(this.W / 8)); this.small.height = Math.max(1, Math.round(this.H / 8));
-    this.ctx = this.cv.getContext('2d'); this.octx = this.off.getContext('2d'); this.img = this.octx.createImageData(this.W, this.H); this.canFilter = typeof this.ctx.filter === 'string' && (this.ctx.filter = 'blur(1px)', this.ctx.filter === 'blur(1px)'); this.ctx.filter = 'none'; this.acc4 = new Float32Array(this.W * this.H * 4);
+    this.ctx = this.cv.getContext('2d'); this.octx = this.off.getContext('2d'); this.img = this.gl ? null : this.octx.createImageData(this.W, this.H); this.canFilter = typeof this.ctx.filter === 'string' && (this.ctx.filter = 'blur(1px)', this.ctx.filter === 'blur(1px)'); this.ctx.filter = 'none'; this.acc4 = this.gl ? null : new Float32Array(this.W * this.H * 4);
     const g = document.createElement('canvas'); g.width = g.height = 256; const gx = g.getContext('2d'), gr = gx.createRadialGradient(128, 128, 10, 128, 128, 128);
     gr.addColorStop(0, 'rgba(255,190,131,0.44)'); gr.addColorStop(0.38, 'rgba(255,212,166,0.24)'); gr.addColorStop(0.7, 'rgba(255,228,204,0.08)'); gr.addColorStop(1, 'rgba(249,250,250,0)');
     gx.fillStyle = gr; gx.fillRect(0, 0, 256, 256); this.glow = g;
@@ -662,6 +726,7 @@ class FocusView {
     const p0x = PX(ax - hs, az - hs), p0y = PY(ax - hs, ay, az - hs);
     ca.setTransform((PX(ax + hs, az - hs) - p0x) / 256, (PY(ax + hs, ay, az - hs) - p0y) / 256, (PX(ax - hs, az + hs) - p0x) / 256, (PY(ax - hs, ay, az + hs) - p0y) / 256, p0x, p0y);
     ca.drawImage(this.glow, 0, 0);
+    if (this.gl) { this.drawGL(PX, PY, mu, d); const c = this.ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.drawImage(this.cvA, 0, 0); return; }
     A.fill(0);
     const fx1 = -1e9, fy1 = -1e9, fx2 = 1e9, fy2 = 1e9;
     const blend = (o, r, g, b, a) => { const k = 1 - a; A[o] = r * a + A[o] * k; A[o + 1] = g * a + A[o + 1] * k; A[o + 2] = b * a + A[o + 2] * k; A[o + 3] = a + A[o + 3] * k; };
