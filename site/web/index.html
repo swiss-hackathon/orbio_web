@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>spaceorbio.com · Home</title>
+<link rel="icon" href="/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;-webkit-font-smoothing:antialiased}
+.spot{transition:r .7s cubic-bezier(.2,.7,.1,1),fill .7s}
+.root{--ink:#0A0A0A;--ink-rgb:10,10,10;--bg:#FFFFFF;--bg-rgb:255,255,255;--mist:#F4F4F4;--slot:#ECEDF1;--navy:#18223A;--navy-rgb:24,34,58;--accent:#E0501A;transition:background-color .45s ease,color .45s ease}
+.root[data-mode="dark"]{--ink:#EEF1F8;--ink-rgb:238,241,248;--bg:#05070D;--bg-rgb:5,7,13;--mist:#0E1324;--slot:#121a2e;--navy:#E8ECF7;--navy-rgb:232,236,247;--accent:#FF7A45}
+.root a{color:var(--ink);text-decoration:none;transition:color .2s}.root a:hover{color:#5B7BF5}
+.root .dk a{color:rgba(238,241,248,.75)}.root .dk a:hover{color:#fff}
+.navl a{color:rgba(var(--ink-rgb),.62) !important;position:relative}.navl a:hover{color:var(--ink) !important}
+.navl a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.navl a:hover::after{transform:scaleX(1)}
+.root section,.root header,.root div,.root p,.root h2,.root h3,.root span,.root button,.root input,.root select,.root textarea{transition-property:background-color,color,border-color,opacity,transform,box-shadow;transition-duration:.45s,.45s,.45s,.9s,.9s,.3s;transition-timing-function:ease,ease,ease,cubic-bezier(.2,.7,.2,1),cubic-bezier(.2,.7,.2,1),ease}
+.btn{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background-color .45s,color .45s !important}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px -12px rgba(24,34,58,.45)}
+.card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background-color .45s !important}.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -28px rgba(24,34,58,.35)}
+[data-picture-slot]{overflow:hidden}
+.root.anim .rv.wait{opacity:0;transform:translateY(28px)}
+.root.anim .rv-img.wait{opacity:0;transform:scale(1.04);clip-path:inset(6% 4% 6% 4% round 28px)}
+.root.anim .rv-img{transition:opacity .8s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1),clip-path 1.1s cubic-bezier(.16,1,.3,1)}
+.eb::before{content:"";display:inline-block;width:20px;height:1.5px;margin-right:10px;vertical-align:middle;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.16,1,.3,1) .1s}
+.eb.on::before{transform:scaleX(1)}
+@keyframes hin{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hin{animation:hin 1s cubic-bezier(.2,.7,.2,1) both}.hin2{animation-delay:.12s}.hin3{animation-delay:.24s}.hin4{animation-delay:.36s}.hin5{animation-delay:.5s}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#FF6A3D,#D9687A 28%,#A46BA6 52%,#6F72D8 76%,#5B7BF5);pointer-events:none}
+.root[data-mode="dark"] footer{border-top:1px solid rgba(238,241,248,.1)}
+.burger{display:none !important}
+.mmenu{display:none}
+.mtog{width:44px;height:44px;border-radius:50%;border:1px solid rgba(var(--ink-rgb),.18);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+@media (max-width:860px){
+ .navl{display:none !important}.hide-m{display:none !important}
+ .burger{display:inline-flex !important}
+ .mmenu.open{display:flex;flex-direction:column;gap:4px;padding:8px 20px 20px;border-top:1px solid rgba(var(--ink-rgb),.08)}
+ .mmenu a{padding:12px 0;font-size:18px;font-weight:500;border-bottom:1px solid rgba(var(--ink-rgb),.08)}
+ .root [style*="max-width: 1280px"]{padding-left:20px !important;padding-right:20px !important}
+ .root [style*="padding: 168px"]{padding-top:96px !important}
+ .root [style*="padding: 120px"]{padding-top:72px !important}
+ .root [style*="padding: 104px"]{padding-top:56px !important}
+ .root [style*="margin-top: 88px"],.root [style*="margin-top: 96px"]{margin-top:48px !important}
+ .root [style*="min-height: 880px"],.root [style*="min-height: 920px"]{min-height:0 !important}
+ .lens{height:440px !important}
+ .ctah{display:none !important}
+ .root h2{word-break:break-word}
+}
+@media (max-width:860px){.root [style*="font-size: 19px"],.root [style*="font-size: 18px"]{font-size:16.5px !important}.root h3[style*="font-size: 28px"]{font-size:22px !important}.root h3[style*="font-size: 24px"]{font-size:20px !important}}
+@media (max-width:520px){.root [style*="flex: 1 1 200px"]{flex-basis:140px !important}.root [style*="flex: 1 1 260px"]{flex-basis:100% !important}}
+@media (max-width:520px){.lens{height:380px !important}.root [style*="font-size: 19px"]{font-size:17px !important}}
+@media (prefers-reduced-motion:reduce){.hin{animation:none}.root.anim .wait{opacity:1;transform:none;clip-path:none}.eb::before{transform:none;transition:none}.btn,.card{transition:none !important}}
+@media (min-width:1600px){.root [style*="max-width: 1280px"]{max-width:min(1760px,88vw) !important}.lens{height:min(860px,44vw) !important}.root [style*="font-size: 11px"]{font-size:12px !important}.root [style*="font-size: 12px"]{font-size:13px !important}.root [style*="font-size: 13px"]{font-size:14.5px !important}.root [style*="font-size: 14px"]{font-size:15.5px !important}.root [style*="font-size: 15px"]{font-size:17px !important}.root [style*="font-size: 16px"]{font-size:18px !important}.root [style*="font-size: 18px"],.root [style*="font-size: 19px"]{font-size:21px !important}.root [style*="font-size: 22px"]{font-size:25px !important}.root [style*="font-size: 24px"]{font-size:27px !important}.root [style*="font-size: 28px"]{font-size:32px !important}}
+@media (min-width:2200px){.root [style*="font-size: 15px"]{font-size:18.5px !important}.root [style*="font-size: 18px"],.root [style*="font-size: 19px"]{font-size:23px !important}}
+.soc{transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .3s,color .3s,border-color .3s !important}.soc:hover{transform:translateY(-2px);background:var(--ink);color:var(--bg) !important;border-color:var(--ink) !important}.dk .soc:hover{background:#EEF1F8;color:#05070D !important}
+.tcard{padding:12px 12px 26px;background:var(--mist)}.tcard>:not([data-picture-slot]){padding-left:10px;padding-right:10px}.tcard>[data-picture-slot]{border-radius:16px !important;margin-bottom:6px}
+.lnk{border-bottom:1px solid rgba(var(--ink-rgb),.3)}
+.prose p{margin:0 0 22px}.prose h2{margin:56px 0 18px}
+.root{overflow-x:clip}
+.bleed{position:relative;min-width:0}
+.bleed .bl-pos{position:absolute;top:2%;bottom:2%;display:flex;align-items:center;pointer-events:none}
+.bleed[data-side="l"] .bl-pos{left:calc(-1 * var(--edge, 0px));right:-6%;justify-content:flex-start}
+.bleed[data-side="r"] .bl-pos{right:calc(-1 * var(--edge, 0px));left:-6%;justify-content:flex-end}
+.bleed .bl-pos img{display:block;max-width:112%;max-height:100%;width:auto;height:auto;filter:drop-shadow(0 30px 40px rgba(var(--navy-rgb),.10))}
+.bleed[data-side="l"] .bl-pos img{margin-left:-7%}
+.bleed[data-side="r"] .bl-pos img{margin-right:-7%}
+.bl-frame{position:absolute;border:1px solid rgba(var(--ink-rgb),.26);pointer-events:none;transform-origin:50% 50%;transition:transform 1.4s cubic-bezier(.16,1,.3,1),opacity 1s ease}
+.bl-frame i{position:absolute;width:9px;height:9px;background:var(--bg);border:1px solid rgba(var(--ink-rgb),.45);margin:-5px 0 0 -5px}
+.bl-frame i:nth-child(1){left:0;top:0}.bl-frame i:nth-child(2){left:100%;top:0}.bl-frame i:nth-child(3){left:100%;top:100%}.bl-frame i:nth-child(4){left:0;top:100%}.bl-frame i:nth-child(5){left:50%;top:0}.bl-frame i:nth-child(6){left:100%;top:50%}
+.root.anim .bl-frame.wait{opacity:0;transform:rotate(0deg) scale(.96) !important}
+.wide-bleed{position:relative;margin-left:calc(-1 * var(--edge, 0px));margin-right:calc(-1 * var(--edge, 0px))}
+.wide-bleed img{display:block;width:116%;max-width:none;margin-left:-8%;height:auto}
+@media (max-width:860px){.bleed .bl-pos{top:-2%;bottom:-2%}.wide-bleed img{width:150%;margin-left:-25%}}
+/* 80% width + compact phone spacing (29 Dec) */
+.root [style*="max-width: 1280px"]{max-width:none !important;width:80% !important;padding-left:0 !important;padding-right:0 !important;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box}
+@media (max-width:860px){
+ .root [style*="max-width: 1280px"]{width:86% !important}
+ .root section[style*="padding: 1"],.root section[style*="padding: 9"],.root section[style*="padding: 8"],.root section[style*="padding: 7"],.root section[style*="padding: 6"]{padding-top:52px !important}
+ .root [style*="px 40px 140px"],.root [style*="px 40px 120px"]{padding-bottom:64px !important}
+ .root [style*="margin-top: 128px"],.root [style*="margin-top: 120px"],.root [style*="margin-top: 104px"],.root [style*="margin-top: 96px"],.root [style*="margin-top: 88px"],.root [style*="margin-top: 80px"],.root [style*="margin-top: 72px"],.root [style*="margin-top: 64px"]{margin-top:36px !important}
+ .root [style*="margin-top: 56px"],.root [style*="margin-top: 48px"]{margin-top:28px !important}
+ .root [style*="gap: 48px 88px"],.root [style*="gap: 64px 96px"],.root [style*="gap: 48px 24px"],.root [style*="gap: 56px"],.root [style*="gap: 64px"]{row-gap:28px !important}
+ .root [style*="margin: 28px 0 0"]{margin-top:18px !important}
+ .root [style*="margin: 22px 0 18px"]{margin:14px 0 10px !important}
+ .root footer [style*="padding: 9"],.root footer [style*="padding: 1"],.root footer[style*="padding"]{padding-top:48px !important}
+ .bleed{aspect-ratio:5 / 4 !important}
+}
+.root div:has(> .tcard){display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr)) !important}
+@media (max-width:860px){.root div:has(> .tcard){grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div class="root" data-mode="{{mode}}" ref="{{root}}" style="font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; font-size: 16px">
+
+<!-- 1 · NAV -->
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(var(--bg-rgb),.86); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(var(--ink-rgb),.06)">
+<nav aria-label="Main" style="max-width: 1280px; margin: 0 auto; padding: 0 40px; height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="/" aria-label="spaceorbio home" style="display: flex; align-items: center; gap: 10px">
+<svg viewBox="0 0 200 200" width="30" height="30" aria-hidden="true" style="fill: var(--ink)"><sc-for list="{{sym}}" as="c" hint-placeholder-count="55"><circle cx="{{c.x}}" cy="{{c.y}}" r="{{c.r}}"></circle></sc-for></svg>
+<span style="font-family: 'Inter Tight', sans-serif; font-size: 22px; letter-spacing: -0.04em; line-height: 1"><span style="font-weight: 400">space</span><span style="font-weight: 800">orbio</span></span>
+</a>
+<div class="navl" style="display: flex; gap: 34px; font-size: 14px; font-weight: 500">
+<a href="/platform">Platform</a>
+<a href="/science">Science</a>
+<a href="/about">Company</a>
+<a href="/careers">Careers</a>
+<a href="/investors">Investors</a>
+<a href="/contact">Contact</a>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<button type="button" class="mtog" onClick="{{toggleMode}}" aria-pressed="{{isDark}}" aria-label="{{modeLabel}}" title="{{modeLabel}}">
+<sc-if value="{{isDark}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></sc-if>
+<sc-if value="{{isLight}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"></path></svg></sc-if>
+</button>
+<button type="button" class="mtog burger" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-label="{{menuLabel}}" title="{{menuLabel}}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<a class="btn ctah" href="/pilot" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: var(--bg); font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 14px">Book a pilot <span aria-hidden="true">→</span></a>
+</div>
+</nav>
+<div class="{{menuCls}}">
+<a onClick="{{closeMenu}}" href="/platform">Platform</a>
+<a onClick="{{closeMenu}}" href="/science">Science</a>
+<a onClick="{{closeMenu}}" href="/about">Company</a>
+<a onClick="{{closeMenu}}" href="/careers">Careers</a>
+<a onClick="{{closeMenu}}" href="/investors">Investors</a>
+<a onClick="{{closeMenu}}" href="/contact">Contact</a>
+<a onClick="{{closeMenu}}" href="/pilot">Book a pilot →</a>
+<div style="padding-top: 16px"><div style="display: flex; gap: 10px"><a class="soc" href="https://www.instagram.com/spaceorbio/" target="_blank" rel="noopener" aria-label="SPACEORBIO on Instagram" title="Instagram" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(var(--ink-rgb),.18); display: inline-flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle></svg></a><a class="soc" href="https://x.com/spaceorbio" target="_blank" rel="noopener" aria-label="SPACEORBIO on X" title="X" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(var(--ink-rgb),.18); display: inline-flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.8 2.5h3.3l-7.2 8.2 8.5 10.8h-6.6l-5.2-6.6-5.9 6.6H1.4l7.7-8.8L1 2.5h6.8l4.7 6.1 5.3-6.1zm-1.2 17.1h1.8L6.6 4.3H4.6l12 15.3z"></path></svg></a><a class="soc" href="https://www.linkedin.com/company/spaceorbio/" target="_blank" rel="noopener" aria-label="SPACEORBIO on LinkedIn" title="LinkedIn" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(var(--ink-rgb),.18); display: inline-flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9.75h4v11H3v-11zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.66 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11z"></path></svg></a></div></div></div>
+<div class="prog" aria-hidden="true"></div>
+</header>
+
+<!-- 2 · HERO (light Focus Lens, matched to Atreya's spatial transcriptomics script) -->
+
+
+<!-- 3 · PROOF STRIP -->
+<section aria-label="Hero" style="position: relative; overflow: hidden; background: var(--bg); color: var(--navy); min-height: 880px; display: flex; align-items: stretch">
+<div style="position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 104px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0; position: relative; z-index: 2">
+<div style="display: flex; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(var(--navy-rgb),.72)">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #FF6A28"></span>Microgravity multi-omics AI
+</div>
+<h1 class="hin" style="margin: 36px 0 0; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: clamp(48px, 6.2vw, 132px); line-height: .95; letter-spacing: -0.05em; max-width: 13ch; color: var(--navy)">Predict how your drug behaves in space <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--accent)">before it ever flies.</span></h1>
+<p class="hin hin2" style="margin: 32px 0 0; max-width: 46ch; font-size: 19px; line-height: 1.55; color: rgba(var(--navy-rgb),.74)">Built for biotech companies testing therapeutics in microgravity. SPACEORBIO uses multi-omics AI to forecast drug response across cellular, tissue, organ and organism levels.</p>
+<div class="hin hin5" style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 40px">
+<a class="btn" href="/pilot" style="display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px; border-radius: 999px; background: var(--navy); color: var(--bg); font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 16px">Book a pilot study <span aria-hidden="true">→</span></a>
+<a class="btn" href="#how" style="display: inline-flex; align-items: center; height: 54px; padding: 0 26px; border-radius: 999px; border: 1.5px solid rgba(var(--navy-rgb),.3); color: var(--navy); font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 16px">See how it works</a>
+</div>
+</div>
+<div style="flex: 1 1 560px; min-width: 0; max-width: 680px">
+<div class="lens" ref="{{lens}}" style="position: relative; width: 100%; height: 680px; border-radius: 4px; overflow: hidden"></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid rgba(var(--navy-rgb),.16)">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 17px; background: linear-gradient(90deg, #FF6A3D, #D9687A 28%, #A46BA6 52%, #6F72D8 76%, #5B7BF5); -webkit-background-clip: text; background-clip: text; color: transparent">Designed on Earth. Benchmarked for orbit.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(var(--navy-rgb),.6)">Drag to orbit · illustrative tissue, not patient data</span>
+</div>
+</div>
+</section><section aria-label="Data foundations" style="max-width: 1280px; margin: 0 auto; padding: 64px 40px 0">
+<div style="border-top: 1px solid rgba(var(--ink-rgb),.09); border-bottom: 1px solid rgba(var(--ink-rgb),.09); padding: 28px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(var(--ink-rgb),.6); max-width: 220px">Built on public spaceflight omics</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 44px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: -0.02em; color: rgba(var(--ink-rgb),.78)">
+<span>NASA OSDR</span><span>NASA GeneLab</span><span>SOMA atlas</span><span>NASA Twins Study</span><span>ESA studies via GeneLab</span>
+</div>
+<div style="font-size: 13px; color: rgba(var(--ink-rgb),.6)">Public data sources, not partners or endorsers.</div>
+</div>
+</section>
+
+<!-- 4 · PROBLEM -->
+<section id="problem" style="max-width: 1280px; margin: 0 auto; padding: 168px 40px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(var(--ink-rgb),.6)">01 · The problem</div>
+<h2 class="rv" style="margin: 28px 0 0; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: clamp(38px, 5vw, 104px); line-height: .98; letter-spacing: -0.045em">Orbital flight windows are too rare <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: rgba(var(--ink-rgb),.55)">to test drugs blindly.</span></h2>
+</div>
+<p class="rv" style="flex: 1 1 360px; margin: 0; font-size: 18px; color: rgba(var(--ink-rgb),.62); max-width: 46ch">Microgravity accelerates disease models and exposes therapeutic mechanisms impossible to reproduce on Earth. But sending an untested compound into orbit is slow, expensive and unpredictable.</p>
+</div>
+<div style="margin-top: 88px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 300px; min-width: 0; padding-top: 36px; border-top: 1px solid rgba(var(--ink-rgb),.14)">
+<div style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 80px; line-height: .8; color: var(--ink)">1</div>
+<h3 class="rv" style="margin: 40px 0 12px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.025em; line-height: 1.1">Scarce payload windows</h3>
+<p class="rv" style="margin: 0; color: rgba(var(--ink-rgb),.62)">Launching biology to orbit takes many months of preparation and major capital. Testing the wrong dose or tissue model costs an entire mission cycle.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; padding-top: 36px; border-top: 1px solid rgba(var(--ink-rgb),.14)">
+<div style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 80px; line-height: .8; color: var(--ink)">2</div>
+<h3 class="rv" style="margin: 40px 0 12px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.025em; line-height: 1.1">Zero-G biological drift</h3>
+<p class="rv" style="margin: 0; color: rgba(var(--ink-rgb),.62)">Without gravity, expression programmes, hepatic metabolism and cell-death pathways diverge sharply from 1-G ground controls.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; padding-top: 36px; border-top: 1px solid rgba(var(--ink-rgb),.14)">
+<div style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 80px; line-height: .8; color: var(--ink)">3</div>
+<h3 class="rv" style="margin: 40px 0 12px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.025em; line-height: 1.1">Fragmented flight omics</h3>
+<p class="rv" style="margin: 0; color: rgba(var(--ink-rgb),.62)">Space biology datasets are small and siloed across missions, tissues and assay platforms, so cross-mission drug comparison is impossible without a unified model.</p>
+</div>
+</div>
+</section>
+
+<!-- Visual story beat: full-bleed image slot -->
+<section aria-label="Assay plate in orbit" style="max-width: 1280px; margin: 0 auto; padding: 120px 40px 0">
+<div class="wide-bleed"><div class="bl-frame rv-f" aria-hidden="true" style="left: 36.5%; top: -4%; width: 27%; height: 108%; transform: rotate(-3deg)"><i></i><i></i><i></i><i></i><i></i><i></i></div><img class="rv" data-picture-slot="" src="/assets/media/cc880fa3cec7aada65d962d8269bd2ec.webp" alt="Three tissue sections: brain, lung and intestine"></div>
+<p class="rv" style="margin: 16px 0 0; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px; color: rgba(var(--ink-rgb),.62)"><span>Precision bench biology meets zero-gravity uncertainty.</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase">Assay plate · 1-G → 0-G</span></p>
+</section>
+
+<!-- 5 · HOW IT WORKS -->
+<section id="how" style="max-width: 1280px; margin: 0 auto; padding: 168px 40px 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(var(--ink-rgb),.6)">02 · How it works</div>
+<h2 class="rv" style="margin: 28px 0 0; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: clamp(38px, 5vw, 104px); line-height: .98; letter-spacing: -0.045em; max-width: 18ch">From Earth-side multi-omics to orbital drug prediction <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: rgba(var(--ink-rgb),.55)">in three steps.</span></h2>
+<div style="margin-top: 88px; display: flex; flex-wrap: wrap; gap: 24px">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="3">
+<div style="flex: 1 1 300px; min-width: 0; border-radius: 24px; background: var(--mist); padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; color: rgba(var(--ink-rgb),.6)">{{st.k}}</div>
+<img class="rv-img" src="{{st.img}}" alt="{{st.alt}}" loading="lazy" style="width: 100%; aspect-ratio: 15 / 8; object-fit: cover; border-radius: 16px; background: #fff; margin: 8px 0 18px; display: block">
+<h3 class="rv" style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.025em; line-height: 1.15">{{st.t}}</h3>
+<p class="rv" style="margin: 0; color: rgba(var(--ink-rgb),.62)">{{st.d}}</p>
+</div>
+</sc-for>
+</div>
+<div style="margin-top: 32px"><a href="/platform" style="display: inline-flex; gap: 8px; font-family: 'Inter Tight', sans-serif; font-weight: 600; border-bottom: 1px solid rgba(var(--ink-rgb),.25); padding-bottom: 4px">Explore the platform <span aria-hidden="true">→</span></a></div>
+</section>
+
+<!-- 6 · FEATURES = FOUR SCALES (visual story) -->
+<section id="scales" style="max-width: 1280px; margin: 0 auto; padding: 168px 40px 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+<div style="flex: 1 1 520px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(var(--ink-rgb),.6)">03 · Multi-scale story</div>
+<h2 class="rv" style="margin: 28px 0 0; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: clamp(38px, 5vw, 104px); line-height: .98; letter-spacing: -0.045em">Following one drug from a single cell <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: rgba(var(--ink-rgb),.55)">to the whole organism.</span></h2>
+</div>
+<p class="rv" style="flex: 1 1 320px; margin: 0; font-size: 18px; color: rgba(var(--ink-rgb),.62); max-width: 42ch">How SPACEORBIO propagates molecular perturbations upward across every layer of human biology under microgravity.</p>
+</div>
+
+<div style="margin-top: 104px; display: flex; flex-wrap: wrap; gap: 48px 88px; align-items: center">
+<div class="bleed" data-side="l" style="flex: 1 1 480px; aspect-ratio: 4 / 5"><div class="bl-frame rv-f" aria-hidden="true" style="left: 4%; top: 14%; width: 74%; height: 70%; transform: rotate(-5deg)"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bl-pos"><img class="rv" data-picture-slot="" src="/assets/media/111df6fefbbfcd8402613e337c1ab55a.webp" alt="Block of layered cells"></div></div>
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: rgba(var(--ink-rgb),.6)">SCALE 01 / 04 · CELLULAR</div>
+<h3 class="rv" style="margin: 22px 0 18px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -0.035em; line-height: 1.05">Single-cell transcriptomic and cytoskeletal shifts</h3>
+<p class="rv" style="margin: 0; font-size: 17px; color: rgba(var(--ink-rgb),.62)">Model how your therapeutic modulates apoptosis, oxidative stress, alternative splicing and cytoskeletal remodelling inside isolated cells once gravitational load disappears.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: rgba(var(--ink-rgb),.68)"><span style="border: 1px solid rgba(var(--ink-rgb),.18); border-radius: 999px; padding: 6px 12px">scRNA-seq</span><span style="border: 1px solid rgba(var(--ink-rgb),.18); border-radius: 999px; padding: 6px 12px">Proteomics</span><span style="border: 1px solid rgba(var(--ink-rgb),.18); border-radius: 999px; padding: 6px 12px">Cell-death score</span></div>
+</div>
+</div>
+
+<div style="margin-top: 128px; display: flex; flex-wrap: wrap-reverse; gap: 48px 88px; align-items: center">
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: rgba(var(--ink-rgb),.6)">SCALE 02 / 04 · TISSUE</div>
+<h3 class="rv" style="margin: 22px 0 18px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -0.035em; line-height: 1.05">3D spatial microenvironments and organoid architecture</h3>
+<p class="rv" style="margin: 0; font-size: 17px; color: rgba(var(--ink-rgb),.62)">Tissues and 3D organoids reorganise extracellular matrices and barrier integrity in orbit. Pinpoint localised drug penetration and spatial niche responses before flight.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: rgba(var(--ink-rgb),.68)"><span style="border: 1px solid rgba(var(--ink-rgb),.18); border-radius: 999px; padding: 6px 12px">3D spatial omics</span><span style="border: 1px solid rgba(var(--ink-rgb),.18); border-radius: 999px; padding: 6px 12px">Organoids</span><span style="border: 1px solid rgba(var(--ink-rgb),.18); border-radius: 999px; padding: 6px 12px">Niche remodelling</span></div>
+</div>
+<div class="bleed" data-side="r" style="flex: 1 1 480px; aspect-ratio: 4 / 5"><div class="bl-frame rv-f" aria-hidden="true" style="right: 4%; top: 12%; width: 72%; height: 74%; transform: rotate(4deg)"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bl-pos"><img class="rv" data-picture-slot="" src="/assets/media/dd8a8088b1011bb0f1764507dd08722f.webp" alt="Intestinal villi cross-section, H&amp;E stain"></div></div>
+</div>
+
+<div style="margin-top: 128px; display: flex; flex-wrap: wrap; gap: 48px 88px; align-items: center">
+<div class="bleed" data-side="l" style="flex: 1 1 480px; aspect-ratio: 4 / 5"><div class="bl-frame rv-f" aria-hidden="true" style="left: 4%; top: 14%; width: 74%; height: 70%; transform: rotate(-5deg)"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bl-pos"><img class="rv" data-picture-slot="" src="/assets/media/09f28f218dfee1e5a47356d9d68e9972.webp" alt="Liver lobe section, H&amp;E stain"></div></div>
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: rgba(var(--ink-rgb),.6)">SCALE 03 / 04 · ORGAN</div>
+<h3 class="rv" style="margin: 22px 0 18px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -0.035em; line-height: 1.05">Orbital pharmacokinetics and organ-level toxicity</h3>
+<p class="rv" style="margin: 0; font-size: 17px; color: rgba(var(--ink-rgb),.62)">Hepatic metabolic enzymes, renal clearance and musculoskeletal turnover shift in microgravity. Identify organ-specific clearance changes and off-target risks early.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: rgba(var(--ink-rgb),.68)"><span style="border: 1px solid rgba(var(--ink-rgb),.18); border-radius: 999px; padding: 6px 12px">Hepatic · Renal · Spine</span><span style="border: 1px solid rgba(var(--ink-rgb),.18); border-radius: 999px; padding: 6px 12px">Orbital ADMET</span><span style="border: 1px solid rgba(var(--ink-rgb),.18); border-radius: 999px; padding: 6px 12px">Driver pathways</span></div>
+</div>
+</div>
+
+<div style="margin-top: 128px; display: flex; flex-wrap: wrap-reverse; gap: 48px 88px; align-items: center">
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: rgba(var(--ink-rgb),.6)">SCALE 04 / 04 · ORGANISM</div>
+<h3 class="rv" style="margin: 22px 0 18px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -0.035em; line-height: 1.05">Zero-shot forecasts for drugs never tested in space</h3>
+<p class="rv" style="margin: 0; font-size: 17px; color: rgba(var(--ink-rgb),.62)">Combine cellular, tissue and organ trajectories into whole-organism forecasts, giving pharma and mission planners evidence-backed dosing and safety signals before launch.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: rgba(var(--ink-rgb),.68)"><span style="border: 1px solid rgba(var(--ink-rgb),.18); border-radius: 999px; padding: 6px 12px">Zero-shot AI</span><span style="border: 1px solid rgba(var(--ink-rgb),.18); border-radius: 999px; padding: 6px 12px">Systemic dosing</span><span style="border: 1px solid rgba(var(--ink-rgb),.18); border-radius: 999px; padding: 6px 12px">Cross-mission benchmark</span></div>
+</div><div class="bleed" data-side="r" style="flex: 1 1 480px; aspect-ratio: 4 / 5"><div class="bl-frame rv-f" aria-hidden="true" style="right: 4%; top: 12%; width: 72%; height: 74%; transform: rotate(4deg)"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bl-pos"><img class="rv" data-picture-slot="" src="/assets/media/e828250627bf0df7919de38f4bffa670.webp" style="-webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent)" alt="Translucent human body with organs highlighted"></div></div>
+
+</div>
+<p class="rv" style="margin: 40px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(var(--ink-rgb),.56)">Visuals are illustrative model previews, not raw microscopy data</p>
+</section>
+
+<!-- 8 · TEAM -->
+<section id="team" style="max-width: 1280px; margin: 0 auto; padding: 168px 40px 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+<div style="flex: 1 1 520px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(var(--ink-rgb),.6)">04 · Team</div>
+<h2 class="rv" style="margin: 28px 0 0; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: clamp(38px, 5vw, 104px); line-height: .98; letter-spacing: -0.045em">Built across borders by biologists <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: rgba(var(--ink-rgb),.55)">and computational modellers.</span></h2>
+</div>
+<p class="rv" style="flex: 1 1 320px; margin: 0; font-size: 18px; color: rgba(var(--ink-rgb),.62); max-width: 44ch">Trust in deep-tech predictions starts with rigorous biology. SPACEORBIO bridges wet-lab proteomics, alternative splicing and multi-omics machine learning.</p>
+</div>
+<div style="margin-top: 88px; display: flex; flex-wrap: wrap; gap: 20px">
+<div class="card tcard" style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 12px; border-radius: 22px">
+<img class="rv-img" data-picture-slot="" src="/assets/media/b5871f275cd11ec305734416751b4dcb.jpg" alt="Atreya Paturi, CEO of SPACEORBIO" loading="lazy" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; background: #d9d9d9; display: flex; align-items: center; justify-content: center; color: rgba(var(--ink-rgb),.6); font-family: 'JetBrains Mono', monospace; font-size: 12px; object-fit: cover; object-position: 50% 50%; display: block">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(var(--ink-rgb),.6)">Founder · CEO</div>
+<h3 class="rv" style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em">Atreya Paturi</h3>
+<p class="rv" style="margin: 0; font-size: 14.5px; color: rgba(var(--ink-rgb),.62)">PhD student at ETH Zurich. Cell biologist and bioinformatician, developing computational models to understand the cellular stress response.</p>
+<a class="soc" href="https://www.linkedin.com/in/atreyasai/" target="_blank" rel="noopener" aria-label="Atreya Paturi on LinkedIn" title="LinkedIn" style="margin-top: auto; margin-left: 10px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(var(--ink-rgb),.18); font-size: 13px; font-weight: 600; color: var(--ink)"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9.75h4v11H3v-11zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.66 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11z"></path></svg>LinkedIn</a>
+</div>
+<div class="card tcard" style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 12px; border-radius: 22px">
+<img class="rv-img" data-picture-slot="" src="/assets/media/76e5363bc507903e591fd65d1ecfe4b0.jpg" alt="Tsai Tzu En (Enna), Co-founder of SPACEORBIO" loading="lazy" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; background: #1b2437; display: flex; align-items: center; justify-content: center; color: rgba(var(--ink-rgb),.6); font-family: 'JetBrains Mono', monospace; font-size: 12px; object-fit: cover; object-position: 50% 50%; display: block">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(var(--ink-rgb),.6)">Co-founder · CMO</div>
+<h3 class="rv" style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em">Tsai Tzu En (Enna)</h3>
+<p class="rv" style="margin: 0; font-size: 14.5px; color: rgba(var(--ink-rgb),.62)">Student at NTHU, Taiwan. Leads business development, building partnerships and collaborations with research labs and industry.</p>
+<a class="soc" href="https://www.linkedin.com/in/ennatsai13/" target="_blank" rel="noopener" aria-label="Tsai Tzu En (Enna) on LinkedIn" title="LinkedIn" style="margin-top: auto; margin-left: 10px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(var(--ink-rgb),.18); font-size: 13px; font-weight: 600; color: var(--ink)"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9.75h4v11H3v-11zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.66 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11z"></path></svg>LinkedIn</a>
+</div>
+<div class="card tcard" style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 12px; border-radius: 22px">
+<img class="rv-img" data-picture-slot="" src="/assets/media/806464380b410fbb9d2134e55d2a77bb.jpg" alt="Yuan Pei Chang (Beryl), Co-founder and CTO of SPACEORBIO" loading="lazy" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; background: #f1ede4; object-fit: cover; object-position: 50% 50%; display: block">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(var(--ink-rgb),.6)">Co-founder · CTO</div>
+<h3 class="rv" style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em">Yuan Pei Chang (Beryl)</h3>
+<p class="rv" style="margin: 0; font-size: 14.5px; color: rgba(var(--ink-rgb),.62)">Life science student at NTHU, Taiwan. AI/ML engineer who develops and trains the SPACEORBIO AI model.</p>
+<a class="soc" href="https://www.linkedin.com/in/yuan-pei-chang-2458b42b5/" target="_blank" rel="noopener" aria-label="Yuan Pei Chang (Beryl) on LinkedIn" title="LinkedIn" style="margin-top: auto; margin-left: 10px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(var(--ink-rgb),.18); font-size: 13px; font-weight: 600; color: var(--ink)"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9.75h4v11H3v-11zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.66 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11z"></path></svg>LinkedIn</a>
+</div>
+<div class="card tcard" style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 12px; border-radius: 22px">
+<div class="rv-img" data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; background: var(--slot); display: flex; align-items: center; justify-content: center; color: rgba(var(--ink-rgb),.6); font-family: 'JetBrains Mono', monospace; font-size: 12px">Team photo · YuYen Hung</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(var(--ink-rgb),.6)">Co-founder · Head of physics modelling</div>
+<h3 class="rv" style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em">YuYen Hung</h3>
+<p class="rv" style="margin: 0; font-size: 14.5px; color: rgba(var(--ink-rgb),.62)">Physics student at NTHU, Taiwan. Builds the physics architecture and sets the modelling parameters.</p>
+<a class="soc" href="https://www.linkedin.com/in/yuyen-hung-0520832b6/" target="_blank" rel="noopener" aria-label="YuYen Hung on LinkedIn" title="LinkedIn" style="margin-top: auto; margin-left: 10px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(var(--ink-rgb),.18); font-size: 13px; font-weight: 600; color: var(--ink)"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9.75h4v11H3v-11zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.66 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11z"></path></svg>LinkedIn</a>
+</div>
+<div class="card tcard" style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 12px; border-radius: 22px">
+<img class="rv-img" data-picture-slot="" src="/assets/media/29562b4fd387e6527cb0c0f2c9de5c5d.jpg" alt="Sergi Arjona, Co-founder and CFO of SPACEORBIO" loading="lazy" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; background: #8a8d93; display: flex; align-items: center; justify-content: center; color: rgba(var(--ink-rgb),.6); font-family: 'JetBrains Mono', monospace; font-size: 12px; object-fit: cover; object-position: 50% 50%; display: block">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(var(--ink-rgb),.6)">Co-founder · CFO</div>
+<h3 class="rv" style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em">Sergi Arjona</h3>
+<p class="rv" style="margin: 0; font-size: 14.5px; color: rgba(var(--ink-rgb),.62)">Leads business strategy, finance and end-product development, and opens conversations with partner companies.</p>
+<a class="soc" href="https://www.linkedin.com/in/sergi-arjona-sala/" target="_blank" rel="noopener" aria-label="Sergi Arjona on LinkedIn" title="LinkedIn" style="margin-top: auto; margin-left: 10px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(var(--ink-rgb),.18); font-size: 13px; font-weight: 600; color: var(--ink)"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9.75h4v11H3v-11zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.66 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11z"></path></svg>LinkedIn</a>
+</div>
+</div>
+<div style="margin-top: 96px; border-top: 1px solid rgba(var(--ink-rgb),.12)">
+<sc-for list="{{principles}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 40px; padding: 32px 0; border-bottom: 1px solid rgba(var(--ink-rgb),.12); align-items: baseline">
+<div style="flex: 0 0 60px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: rgba(var(--ink-rgb),.6)">{{p.n}}</div>
+<h3 class="rv" style="flex: 1 1 300px; margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.03em; line-height: 1.1">{{p.t}}</h3>
+<p class="rv" style="flex: 1 1 380px; margin: 0; color: rgba(var(--ink-rgb),.62)">{{p.d}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- 9 · FAQ -->
+<section id="faq" style="max-width: 1280px; margin: 0 auto; padding: 168px 40px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 48px 80px">
+<div style="flex: 1 1 340px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(var(--ink-rgb),.6)">05 · FAQ</div>
+<h2 class="rv" style="margin: 28px 0 0; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: clamp(36px, 4.4vw, 86px); line-height: 1; letter-spacing: -0.045em">Questions biotech teams ask <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: rgba(var(--ink-rgb),.55)">before a pilot.</span></h2>
+</div>
+<div style="flex: 2 1 560px; min-width: 0; border-top: 1px solid rgba(var(--ink-rgb),.12)">
+<sc-for list="{{faq}}" as="q" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid rgba(var(--ink-rgb),.12)">
+<button type="button" onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="width: 100%; display: flex; align-items: center; gap: 20px; padding: 26px 0; border: 0; background: transparent; cursor: pointer; text-align: left; color: var(--ink)">
+<span style="flex: 0 0 36px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: rgba(var(--ink-rgb),.6)">{{q.n}}</span>
+<span style="flex: 1; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.02em; line-height: 1.3">{{q.q}}</span>
+<span aria-hidden="true" style="flex: 0 0 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(var(--ink-rgb),.2); display: flex; align-items: center; justify-content: center; font-size: 18px; background: {{q.pbg}}; color: {{q.pfg}}">{{q.sign}}</span>
+</button>
+<sc-if value="{{q.open}}" hint-placeholder-val="{{false}}">
+<p class="rv" style="margin: 0; padding: 0 56px 28px 56px; color: rgba(var(--ink-rgb),.62); max-width: 70ch">{{q.a}}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- 10 · FINAL CTA -->
+<section style="max-width: 1280px; margin: 0 auto; padding: 168px 40px 120px">
+<div style="position: relative; border-radius: 32px; overflow: hidden; background: #05070D; padding: 160px 40px; text-align: center; color: #EEF1F8">
+<img class="rv-img" src="/assets/media/f1d2f2c5a9b22978a785fcc0b923aa3c.jpg" alt="The Milky Way rising above Earth's atmospheric glow, photographed from the International Space Station" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgba(5,7,13,.25), rgba(5,7,13,.88) 72%)"></div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 28px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(238,241,248,.75)">Back to orbit · Start a pilot</div>
+<h2 class="rv" style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 124px); line-height: .96; letter-spacing: -0.05em; max-width: 14ch">De-risk your next microgravity <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">drug study.</span></h2>
+<p class="rv" style="margin: 0; max-width: 52ch; font-size: 18px; color: rgba(238,241,248,.78)">Tell us your tissue model, therapeutic compound and flight window. We'll propose the smallest useful benchmark on your own data.</p>
+<a class="btn" href="/pilot" style="display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 999px; background: #FFFFFF; color: #0A0A0A; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 16px">Book a pilot <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</section>
+
+<!-- 11 · FOOTER -->
+<footer class="dk" style="background: #05070D; color: #EEF1F8; padding: 96px 0 32px">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 2 1 280px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 22px; background: linear-gradient(90deg, #FF6A3D, #D9687A 28%, #A46BA6 52%, #6F72D8 76%, #5B7BF5); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block">Designed on Earth. Benchmarked for orbit.</p>
+<p style="margin: 14px 0 28px; color: rgba(238,241,248,.62); font-size: 15px">Microgravity multi-omics AI.<br>An international team.</p>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(238,241,248,.55); margin-bottom: 8px">Follow</div>
+<div style="display: flex; gap: 10px"><a class="soc" href="https://www.instagram.com/spaceorbio/" target="_blank" rel="noopener" aria-label="SPACEORBIO on Instagram" title="Instagram" style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(238,241,248,.22); display: inline-flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle></svg></a><a class="soc" href="https://x.com/spaceorbio" target="_blank" rel="noopener" aria-label="SPACEORBIO on X" title="X" style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(238,241,248,.22); display: inline-flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.8 2.5h3.3l-7.2 8.2 8.5 10.8h-6.6l-5.2-6.6-5.9 6.6H1.4l7.7-8.8L1 2.5h6.8l4.7 6.1 5.3-6.1zm-1.2 17.1h1.8L6.6 4.3H4.6l12 15.3z"></path></svg></a><a class="soc" href="https://www.linkedin.com/company/spaceorbio/" target="_blank" rel="noopener" aria-label="SPACEORBIO on LinkedIn" title="LinkedIn" style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(238,241,248,.22); display: inline-flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9.75h4v11H3v-11zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.66 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11z"></path></svg></a></div>
+</div>
+<div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(238,241,248,.55); margin-bottom: 8px">Product</div>
+<a href="/platform">Platform</a><a href="/science">Science &amp; articles</a><a href="/pilot">Book a pilot</a><a href="/#faq">FAQ</a>
+</div>
+<div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(238,241,248,.55); margin-bottom: 8px">Company</div>
+<a href="/about">About</a><a href="/about#team">Team</a><a href="/careers">Careers</a><a href="/investors">Investors</a>
+</div>
+<div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(238,241,248,.55); margin-bottom: 8px">Contact</div>
+<a href="/contact">Contact us</a><a href="mailto:contact@spaceorbio.com">contact@spaceorbio.com</a><a href="mailto:investors@spaceorbio.com">investors@spaceorbio.com</a><a href="mailto:press@spaceorbio.com">press@spaceorbio.com</a>
+</div>
+<div style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(238,241,248,.55); margin-bottom: 8px">Legal</div>
+<a href="/legal">Privacy</a><a href="/legal#imprint">Imprint</a><a href="/legal#terms">Terms of use</a>
+</div>
+</div>
+<div style="margin-top: 96px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<div style="font-family: 'Inter Tight', sans-serif; font-size: clamp(64px, 14vw, 300px); letter-spacing: -0.06em; line-height: .8"><span style="font-weight: 400">space</span><span style="font-weight: 800">orbio</span></div>
+<svg class="hide-m" viewBox="0 0 200 200" width="150" height="150" aria-hidden="true" style="fill: #EEF1F8"><sc-for list="{{sym}}" as="c" hint-placeholder-count="55"><circle cx="{{c.x}}" cy="{{c.y}}" r="{{c.r}}"></circle></sc-for></svg>
+</div>
+<div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(238,241,248,.12); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(238,241,248,.55)">
+<span>© 2026 SPACEORBIO</span><span>Research use only · not a clinical or diagnostic tool</span><span>Space photos: NASA</span>
+</div>
+</div>
+</footer>
+</div>
+</template>
+<script type="text/plain" id="dc-src" data-props='{"$preview":{"width":1440,"height":16150}}'>
+const SYM = [[80.0,30.7,3.7],[100.0,30.7,4.5],[120.0,30.7,4.9],[50.0,48.0,3.1],[70.0,48.0,3.9],[90.0,48.0,5.3],[110.0,48.0,6.6],[130.0,48.0,6.7],[150.0,48.0,5.6],[40.0,65.4,3.0],[60.0,65.4,3.9],[80.0,65.4,5.6],[100.0,65.4,7.6],[120.0,65.4,8.6],[140.0,65.4,7.8],[160.0,65.4,5.8],[30.0,82.7,3.0],[50.0,82.7,3.9],[70.0,82.7,5.5],[90.0,82.7,7.4],[110.0,82.7,9.0],[130.0,82.7,9.0],[150.0,82.7,7.3],[170.0,82.7,5.0],[40.0,100.0,4.1],[60.0,100.0,6.0],[80.0,100.0,7.5],[100.0,100.0,8.3],[120.0,100.0,8.4],[140.0,100.0,7.5],[160.0,100.0,5.6],[30.0,117.3,3.8],[50.0,117.3,6.2],[70.0,117.3,8.2],[90.0,117.3,8.1],[110.0,117.3,7.1],[130.0,117.3,6.3],[150.0,117.3,5.2],[170.0,117.3,3.9],[40.0,134.6,4.9],[60.0,134.6,7.3],[80.0,134.6,7.8],[100.0,134.6,6.3],[120.0,134.6,5.0],[140.0,134.6,4.2],[160.0,134.6,3.6],[50.0,152.0,4.8],[70.0,152.0,5.8],[90.0,152.0,5.2],[110.0,152.0,4.0],[130.0,152.0,3.4],[150.0,152.0,3.1],[80.0,169.3,3.7],[100.0,169.3,3.3],[120.0,169.3,2.9]];
+const STOPS = [[18,26,64],[91,123,245],[164,107,166],[217,104,122],[255,106,61],[255,214,186]];
+function cmap(v){ v = Math.max(0, Math.min(1, v)) * (STOPS.length - 1); const i = Math.min(STOPS.length - 2, Math.floor(v)), t = v - i, A = STOPS[i], B = STOPS[i + 1]; return 'rgb(' + Math.round(A[0] + (B[0] - A[0]) * t) + ',' + Math.round(A[1] + (B[1] - A[1]) * t) + ',' + Math.round(A[2] + (B[2] - A[2]) * t) + ')'; }
+function field(x, z, sc){
+  const d = Math.hypot(x, z);
+  if (sc === 'cell') return Math.exp(-((x - .15) ** 2 + (z + .1) ** 2) / .12) + .6 * Math.exp(-((x + .35) ** 2 + (z - .3) ** 2) / .05);
+  if (sc === 'tissue') return .5 + .5 * Math.sin((z + Math.sin(x * 3) * .25) * 9);
+  if (sc === 'organ') { const a = Math.atan2(z, x); return .5 + .5 * Math.cos(a * 6 + d * 8) * (1 - d * .5); }
+  return .3 + .7 * Math.max(Math.exp(-(x * x + (z + .45) ** 2) / .04), Math.exp(-((x - .3) ** 2 + z * z) / .05), Math.exp(-((x + .3) ** 2 + (z + .05) ** 2) / .05), Math.exp(-(x * x + (z - .5) ** 2) / .06));
+}
+const SCALES = [
+  { id: 'cell', n: '01', name: 'Cell', resp: [61, 78], shift: [0, 86] },
+  { id: 'tissue', n: '02', name: 'Tissue', resp: [55, 71], shift: [0, 64] },
+  { id: 'organ', n: '03', name: 'Organ', resp: [48, 66], shift: [0, 58] },
+  { id: 'organism', n: '04', name: 'Organism', resp: [44, 62], shift: [0, 52] }
+];
+function rng(s){ return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+function stepVis(kind){
+  const R = rng(kind === 'ingest' ? 5 : kind === 'sim' ? 9 : 13), out = [];
+  if (kind === 'ingest') { for (let r = 0; r < 9; r++) { let x = R() * 20; while (x < 290) { const w = Math.min(18 + R() * 60, 300 - x); out.push({ x: x, y: 8 + r * 17, w: w, h: 8, rx: 4, f: cmap(.15 + R() * .85) }); x += w + 5 + R() * 14; } } }
+  else if (kind === 'sim') { for (let i = 0; i < 180; i++) { const t = R() * Math.PI * 2, k = .6 + R() * .4; out.push({ x: 150 + Math.cos(t) * 110 * k + (R() - .5) * 12, y: 80 + Math.sin(t * 2) * 55 * k + (R() - .5) * 10, w: 4, h: 4, rx: 2, f: cmap((Math.sin(t) + 1) / 2) }); } out.push({ x: 228, y: 72, w: 16, h: 16, rx: 8, f: '#FF6A3D' }); }
+  else { [.42, .58, .71, .86].forEach((v, i) => { out.push({ x: 20 + i * 70, y: 150 - v * 140, w: 46, h: v * 140, rx: 6, f: cmap(.25 + v * .7) }); out.push({ x: 42 + i * 70, y: 150 - v * 140 - 14, w: 2, h: 28, rx: 1, f: 'var(--ink)' }); }); }
+  return out;
+}
+const STEPS = [
+  { k: 'STEP 01 · INGEST', t: 'Upload multi-omics and compound data', d: 'Share bulk or spatial RNA-seq, proteomics, or ground-control perturbation datasets along with your drug target, tissue model and planned mission duration.', img: '/assets/media/bcc94bcdc57b3a36a8bd9fc7d4ae3a87.jpg', alt: 'A cerebellum tissue section as it arrives' },
+  { k: 'STEP 02 · SIMULATE', t: 'Project into our zero-G latent manifold', d: 'Our AI aligns your terrestrial signature against spaceflight omics atlases, inferring how microgravity alters pathway dynamics even for compounds never flown.', img: '/assets/media/b09d1e2095813cd32586a62d4bcb071e.jpg', alt: 'The same section mapped as spatial spots, coloured from blue to orange' },
+  { k: 'STEP 03 · PREDICT', t: 'Benchmark across 4 biological scales', d: 'Receive a structured report detailing predicted efficacy shifts, cell-death and toxicity scores, driver genes and calibrated confidence intervals.', img: '/assets/media/42c5d4fc64be222cd8c1a00b202e81b2.jpg', alt: 'The same section shaded by predicted response, blue to orange' }
+];
+const TEAM = [
+  { i: 'ML', r: 'Multi-omics foundation models', n: 'ML architecture', d: 'Developing cross-mission representation learning and calibrated uncertainty bounds for spaceflight perturbation prediction.' },
+  { i: 'SB', r: 'Organoids and pathway science', n: 'Systems biology', d: 'Translating model outputs into actionable gene programmes, organoid benchmarks and ground-to-orbit validation assays.' },
+  { i: 'MA', r: 'LEO payload and pharma ops', n: 'Mission advisory', d: 'Guiding microgravity hardware constraints, flight timelines and biotech pilot study execution.' }
+];
+const PRINCIPLES = [
+  { n: '01', t: 'Evidence first', d: 'We publish uncertainty alongside predictions and clearly distinguish measured benchmarks from targets.' },
+  { n: '02', t: 'Partners’ data stays theirs', d: 'Client omics are confidential by default, processed strictly for your project, and never added to shared weights without written consent.' },
+  { n: '03', t: 'Open benchmarks where possible', d: 'Anchored on public spaceflight atlases so orbital biology experiments become comparable across missions.' }
+];
+const FAQ = [
+  { q: 'Can SPACEORBIO predict effects for a drug never tested in space?', a: 'Yes. That is the core problem we solve. Using your Earth-side drug perturbation omics (or simulated-microgravity controls), our AI forecasts how microgravity alters pathway activity, efficacy and cell-death risk across scales before launch.' },
+  { q: 'What multi-omics data do we need to begin?', a: 'Standard bulk RNA-seq counts or raw reads plus basic experimental metadata (tissue, compound, dose, duration) are enough to run an initial pilot. Spatial transcriptomics, proteomics and metabolomics layers can be integrated as available.' },
+  { q: 'Who owns our proprietary compound data and predictions?', a: 'You retain full ownership of all uploaded datasets and output reports. Partner data is strictly isolated and is never used to train shared models without explicit written consent.' },
+  { q: 'How is a pilot study structured?', a: 'Pilots are fixed-scope and fast: you bring one dataset and target mission timeline, we run the multi-scale benchmark, deliver predicted response scores and driver genes, and review the biological readout directly with your scientists.' },
+  { q: 'Is SPACEORBIO a clinical or medical diagnostic tool?', a: 'No. SPACEORBIO is a preclinical research and orbital mission-planning software platform and is not intended for clinical diagnosis or patient treatment.' }
+];
+// Spatial transcriptomics cube (ported from Atreya's Three.js version to a 2D canvas so it runs on the canvas page)
+const FL_STATIC = 67500, FL_CORE = 33000, FL_RISE = 144000, FL_COL = 680, FL_STEPS = 6, FL_UP = 920, FL_FRUSTUM = 5.6, FL_MORPH = 2.2, FL_HOLD = 3;
+const FL_NAMES = ['Cortical Folds', 'Intestinal Villi', 'Hepatic Lobule', 'Tumor Organoid', 'Bilateral Lobes'];
+function flLin(h){ return [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }); }
+const FL_WARM = flLin('#FFE5C2'), FL_ORANGE = flLin('#FF6A28'), FL_VERM = flLin('#C93D24'), FL_COOL = flLin('#3D4A82'), FL_MIDA = flLin('#18223A'), FL_MIDB = flLin('#283A6E'), FL_TBOT = flLin('#2C438A'), FL_TTOP = flLin('#8EA7FA');
+function flLerp(a, b, t){ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+function flRng(seed){ let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function flAnchors(type, seed){
+  const rng = flRng(seed), phase = rng() * Math.PI * 2, rot = rng() * Math.PI * 2, cR = Math.cos(rot), sR = Math.sin(rot), fq = 0.88 + rng() * 0.28;
+  const N = 40, SP = 1.42, out = [];
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const gx = -SP + (i / (N - 1)) * SP * 2, gz = -SP + (j / (N - 1)) * SP * 2;
+    const lx = gx * cR - gz * sR, lz = gx * sR + gz * cR, r = Math.hypot(lx, lz), th = Math.atan2(lz, lx);
+    let inside = false, edge = false, baseY = -0.92, coreY = 0.08;
+    if (type === 0) {
+      const rx = lx / 1.32, rz = lz / 1.12, d = rx * rx + rz * rz + 0.08 * Math.sin(th * 3 + phase);
+      if (d <= 1) { inside = true; edge = d > 0.8; coreY = 0.08 + 0.24 * Math.sin(lx * 3.1 * fq + phase) * Math.cos(lz * 2.2) + 0.09 * Math.sin((lx + lz) * 4.4 - phase); }
+    } else if (type === 1) {
+      const B = 1.24;
+      if (Math.abs(lx) <= B && Math.abs(lz) <= B) { inside = true; edge = Math.abs(lx) > B - 0.14 || Math.abs(lz) > B - 0.14; const w = 0.5 + 0.5 * Math.cos(lx * 4.4 * fq + phase) * Math.cos(lz * 4.4 * fq - phase * 0.5); coreY = -0.14 + 0.62 * Math.pow(w, 2.2); }
+    } else if (type === 2) {
+      const hd = Math.max(Math.abs(lx), Math.abs(lx) * 0.5 + Math.abs(lz) * 0.8660254);
+      if (hd <= 1.28 && r >= 0.16) { inside = true; edge = hd > 1.12 || r < 0.25; coreY = 0.18 - 0.34 * Math.exp(-(r * r) / 0.11) + 0.06 * Math.cos(th * 6) * Math.sin(r * 5 + phase); }
+    } else if (type === 3) {
+      const mR = 1.18 + 0.13 * Math.sin(th * 3 + phase) + 0.08 * Math.cos(th * 5 - phase);
+      if (r <= mR) { inside = true; edge = r > mR * 0.84; const nr = r / mR; coreY = -0.22 + 0.68 * Math.sqrt(Math.max(0, 1 - nr * nr)) + 0.05 * Math.sin(lx * 5 + phase) * Math.cos(lz * 5); baseY = -0.92 + 0.18 * nr * nr; }
+    } else {
+      const mR = 0.96 + 0.34 * Math.cos(2 * th) - 0.16 * Math.sin(th + phase * 0.25), hil = Math.hypot(lx, lz - 0.58) < 0.36;
+      if (r <= mR && !hil) { inside = true; edge = r > mR * 0.83 || Math.hypot(lx, lz - 0.58) < 0.45; const nr = r / mR; coreY = -0.02 + 0.3 * Math.abs(Math.cos(th)) * (1 - 0.45 * nr * nr) + 0.07 * Math.sin(r * 5.5 + phase); }
+    }
+    if (inside) out.push({ x: gx, z: gz, baseY, coreY, edge });
+  }
+  return out;
+}
+function flSmooth(e0, e1, x){ const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); }
+
+class FocusView {
+  constructor(){ this.dark = false; this.cx = 0; this.cy = 0; this.tx = 0; this.ty = 0; this.raf = 0; this.theta = Math.PI / 4; this.phi = 1.1556; this.box = null; this.mode = null; }
+  mount(host){
+    this.host = host; host.innerHTML = '';
+    const mk = (tag, css, parent) => { const e = document.createElement(tag); e.style.cssText = css; (parent || host).appendChild(e); return e; };
+    this.cvA = document.createElement('canvas'); this.off = document.createElement('canvas'); this.small = document.createElement('canvas');
+    this.cv = mk('canvas', 'position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none');
+    this.cv.setAttribute('role', 'img'); this.cv.setAttribute('aria-label', 'Illustrative 3D spatial transcriptomics tissue made of about 210,000 points. Drag to orbit.');
+    mk('div', 'position:absolute;inset:0;z-index:6;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.85\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\'/%3E%3C/svg%3E")');
+    host.style.setProperty('--fl-ink', this.dark ? 'rgba(232,236,247,.9)' : 'rgba(24,34,58,.85)'); host.style.setProperty('--fl-paper', this.dark ? 'rgba(5,7,13,.75)' : 'rgba(234,236,239,.75)'); const ink = 'var(--fl-ink)';
+    this.frame = mk('div', 'display:none;position:absolute;z-index:8;border:1.5px solid ' + ink + ';cursor:move;touch-action:none;user-select:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)');
+    this.frame.title = 'Drag to move · drag corners to resize';
+    for (const h of ['nw', 'ne', 'sw', 'se']) { const e = mk('div', 'position:absolute;width:10px;height:10px;border:1.5px solid ' + ink + ';background:var(--fl-paper);z-index:9;' + (h[0] === 'n' ? 'top:-6px;' : 'bottom:-6px;') + (h[1] === 'w' ? 'left:-6px;' : 'right:-6px;') + 'cursor:' + (h === 'nw' || h === 'se' ? 'nwse' : 'nesw') + '-resize', this.frame); e.dataset.handle = h; }
+    mk('div', 'position:absolute;top:50%;left:50%;width:18px;height:1.5px;margin:-.75px 0 0 -9px;background:' + ink + ';pointer-events:none', this.frame);
+    mk('div', 'position:absolute;top:50%;left:50%;width:1.5px;height:18px;margin:-9px 0 0 -.75px;background:' + ink + ';pointer-events:none', this.frame);
+    const cap = mk('div', 'position:absolute;left:0;top:calc(100% + 10px);font-family:"Inter Tight",sans-serif;font-size:20px;font-weight:500;letter-spacing:-.02em;color:' + ink + ';pointer-events:none;line-height:1', this.frame); cap.textContent = 'Focus';
+    const NS = 'http://www.w3.org/2000/svg';
+    this.lead = document.createElementNS(NS, 'svg'); this.lead.setAttribute('aria-hidden', 'true'); this.lead.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:9;pointer-events:none;overflow:visible'; host.appendChild(this.lead);
+    this.leadL = document.createElementNS(NS, 'polyline'); this.leadL.setAttribute('fill', 'none'); this.leadL.setAttribute('stroke-width', '1.2'); this.leadL.style.stroke = 'var(--fl-ink)'; this.lead.appendChild(this.leadL);
+    this.leadR = document.createElementNS(NS, 'circle'); this.leadR.setAttribute('r', '9'); this.leadR.setAttribute('fill', 'none'); this.leadR.setAttribute('stroke-width', '1.2'); this.leadR.style.stroke = 'var(--fl-ink)'; this.lead.appendChild(this.leadR);
+    this.leadD = document.createElementNS(NS, 'circle'); this.leadD.setAttribute('r', '3.5'); this.leadD.setAttribute('fill', '#FF6A28'); this.lead.appendChild(this.leadD);
+    this.hud = mk('button', 'position:absolute;left:0;top:0;z-index:10;display:flex;flex-direction:column;gap:8px;cursor:pointer;user-select:none;border:1px solid rgba(128,138,160,.35);background:var(--fl-paper);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:10px;padding:10px 12px;text-align:left;color:var(--fl-ink);white-space:nowrap;will-change:transform');
+    this.hud.type = 'button'; this.hud.title = 'Show the next tissue';
+    this.label = mk('span', 'font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600', this.hud);
+    const track = mk('span', 'display:block;width:100%;min-width:120px;height:2px;background:rgba(128,138,160,.25);border-radius:2px;overflow:hidden', this.hud);
+    this.fill = mk('span', 'display:block;width:0;height:100%;background:linear-gradient(90deg,#FF6A28,#5273F2)', track);
+    this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.alloc(); this.gen = 0; this.isMorph = false; this.mt = 0; this.acc = 0; this.time = 0;
+    this.fillTargets(flAnchors(0, 1001), 1001); this.commit(); this.setLabel(0, 0);
+    this.resize(); this.initBox();
+    this.onResize = () => { this.resize(); this.applyBox(); }; window.addEventListener('resize', this.onResize);
+    if ('ResizeObserver' in window) { this.ro = new ResizeObserver(() => { if (this.host.clientWidth !== this.cw || this.host.clientHeight !== this.ch) { const small = this.cw < 300 || this.ch < 300, fx = this.box.x / this.cw, fy = this.box.y / this.ch; this.resize(); if (small) { this.initBox(); } else { this.box.x = fx * this.cw; this.box.y = fy * this.ch; this.applyBox(); } } }); this.ro.observe(host); }
+    this.bindPointer();
+    this.onMove = e => { const r = this.host.getBoundingClientRect(); if (!r.width) return; this.tx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2))); this.ty = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2))); };
+    window.addEventListener('pointermove', this.onMove, { passive: true });
+    this.hud.addEventListener('click', () => { this.acc = 0; this.next(); });
+    this.visible = true;
+    if ('IntersectionObserver' in window) { this.io = new IntersectionObserver(es => { this.visible = es[0].isIntersecting; }); this.io.observe(host); }
+    let last = performance.now();
+    const loop = (t) => { const dt = Math.min((t - last) / 1000, 0.05); last = t; if (this.visible) this.tick(dt); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+  }
+  unmount(){ cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); window.removeEventListener('pointermove', this.onMove); if (this.io) this.io.disconnect(); if (this.ro) this.ro.disconnect(); }
+  alloc(){
+    const F = n => new Float32Array(n), cv = FL_COL * FL_STEPS * 2, uv = FL_UP * 2;
+    this.col = { p: F(cv * 3), tp: F(cv * 3), c: F(cv * 3), tc: F(cv * 3), s: F(cv) };
+    for (let c = 0; c < FL_COL; c++) { const v = Math.random(); for (let k = 0; k < FL_STEPS * 2; k++) this.col.s[c * FL_STEPS * 2 + k] = v; }
+    this.up = { p: F(uv * 3), tp: F(uv * 3), s: F(uv) };
+    for (let u = 0; u < FL_UP; u++) { const v = Math.random(); this.up.s[u * 2] = this.up.s[u * 2 + 1] = v; }
+    this.st = { p: F(FL_STATIC * 3), tp: F(FL_STATIC * 3), c: F(FL_STATIC * 3), tc: F(FL_STATIC * 3), size: F(FL_STATIC), a: F(FL_STATIC), s: F(FL_STATIC) };
+    for (let i = 0; i < FL_STATIC; i++) { const core = i < FL_CORE; this.st.size[i] = core ? 2.2 + Math.random() * 1.2 : 2 + Math.random() * 1.8; this.st.a[i] = core ? 0.78 : 0.38; this.st.s[i] = Math.random(); }
+    this.ri = { p: F(FL_RISE * 3), tp: F(FL_RISE * 3), max: F(FL_RISE), ph: F(FL_RISE), sp: F(FL_RISE), size: F(FL_RISE), acc: new Uint8Array(FL_RISE), s: F(FL_RISE) };
+    for (let i = 0; i < FL_RISE; i++) { const r = this.ri; r.max[i] = Math.min(-Math.log(1 - Math.random() * 0.985) * 0.54, 1.98); r.ph[i] = Math.random(); r.sp[i] = 0.018 + Math.random() * 0.03; r.size[i] = 1.35 + Math.random() * 1.45; r.acc[i] = Math.random() < 0.08 ? 1 : 0; r.s[i] = Math.random(); }
+  }
+  fillTargets(A, seed){
+    const rng = flRng(seed + 999), n = A.length, edgeA = A.filter(a => a.edge), inA = A.filter(a => !a.edge);
+    let p = 0; const C = this.col;
+    for (let c = 0; c < FL_COL; c++) {
+      const useEdge = c < FL_COL * 0.55 && edgeA.length > 0, pool = useEdge ? edgeA : (inA.length ? inA : A);
+      const pt = pool[Math.floor((c / FL_COL) * pool.length * 1.73) % pool.length], warm = ((pt.x + 1.4) / 2.8) * 0.65 + ((pt.z + 1.4) / 2.8) * 0.35;
+      for (let s = 0; s < FL_STEPS; s++) {
+        const t0 = s / FL_STEPS, t1 = (s + 1) / FL_STEPS;
+        C.tp.set([pt.x, pt.baseY + (pt.coreY - pt.baseY) * t0, pt.z, pt.x, pt.baseY + (pt.coreY - pt.baseY) * t1, pt.z], p);
+        for (let e = 0; e < 2; e++) {
+          const t = e ? t1 : t0; let k;
+          if (warm > 0.45) k = t < 0.35 ? flLerp(FL_WARM, FL_ORANGE, t / 0.35) : t < 0.78 ? flLerp(FL_ORANGE, FL_VERM, (t - 0.35) / 0.43) : flLerp(FL_VERM, FL_MIDA, (t - 0.78) / 0.22);
+          else k = t < 0.25 ? flLerp(FL_WARM, FL_ORANGE, t / 0.25) : t < 0.72 ? flLerp(FL_ORANGE, FL_COOL, (t - 0.25) / 0.47) : flLerp(FL_COOL, FL_MIDA, (t - 0.72) / 0.28);
+          C.tc.set(k, p + e * 3);
+        }
+        p += 6;
+      }
+    }
+    for (let u = 0; u < FL_UP; u++) { const pt = A[Math.floor((u / FL_UP) * n)], h = Math.min(-Math.log(1 - rng() * 0.92) * 0.38, 1.08); this.up.tp.set([pt.x, pt.coreY + 0.02, pt.z, pt.x, pt.coreY + 0.02 + h, pt.z], u * 6); }
+    const S = this.st;
+    for (let i = 0; i < FL_STATIC; i++) {
+      const core = i < FL_CORE, fr = core ? i / FL_CORE : (i - FL_CORE) / (FL_STATIC - FL_CORE), pt = A[Math.floor(fr * n)], o = i * 3;
+      if (core) { S.tp[o] = pt.x + (rng() - 0.5) * 0.032; S.tp[o + 1] = pt.coreY + (rng() - 0.5) * 0.13; S.tp[o + 2] = pt.z + (rng() - 0.5) * 0.032; S.tc.set(rng() > 0.35 ? FL_MIDA : FL_MIDB, o); }
+      else {
+        const t = rng(); S.tp[o] = pt.x + (rng() - 0.5) * 0.036; S.tp[o + 1] = pt.baseY + (pt.coreY - 0.03 - pt.baseY) * t; S.tp[o + 2] = pt.z + (rng() - 0.5) * 0.036;
+        const warm = ((pt.x + 1.4) / 2.8) * 0.65 + ((pt.z + 1.4) / 2.8) * 0.35;
+        S.tc.set(warm > 0.42 ? flLerp(FL_WARM, FL_ORANGE, Math.min(t * 1.4, 1)) : flLerp(FL_WARM, FL_COOL, t), o);
+      }
+    }
+    const R = this.ri;
+    for (let i = 0; i < FL_RISE; i++) { const pt = A[Math.floor((i / FL_RISE) * n)], o = i * 3; R.tp[o] = pt.x + (rng() - 0.5) * 0.018; R.tp[o + 1] = pt.coreY + 0.035; R.tp[o + 2] = pt.z + (rng() - 0.5) * 0.018; }
+  }
+  commit(){ this.col.p.set(this.col.tp); this.col.c.set(this.col.tc); this.up.p.set(this.up.tp); this.st.p.set(this.st.tp); this.st.c.set(this.st.tc); this.ri.p.set(this.ri.tp); this.morph = 0; }
+  setLabel(g, t){ this.label.textContent = String(g + 1).padStart(2, '0') + ' · ' + FL_NAMES[t]; }
+  next(){ if (this.isMorph) this.commit(); this.gen += 1; const t = this.gen % FL_NAMES.length, seed = 1001 + this.gen * 7919; this.fillTargets(flAnchors(t, seed), seed); this.setLabel(this.gen, t); this.isMorph = true; this.mt = 0; }
+  resize(){
+    const d = 1; // 3x the points: draw at 1x pixel density to keep the motion smooth
+    this.cw = Math.max(1, this.host.clientWidth); this.ch = Math.max(1, this.host.clientHeight); this.d = d;
+    this.W = Math.round(this.cw * d); this.H = Math.round(this.ch * d);
+    for (const c of [this.cv, this.cvA, this.off]) { c.width = this.W; c.height = this.H; }
+    this.small.width = Math.max(1, Math.round(this.W / 8)); this.small.height = Math.max(1, Math.round(this.H / 8));
+    this.ctx = this.cv.getContext('2d'); this.octx = this.off.getContext('2d'); this.img = this.octx.createImageData(this.W, this.H); this.canFilter = typeof this.ctx.filter === 'string' && (this.ctx.filter = 'blur(1px)', this.ctx.filter === 'blur(1px)'); this.ctx.filter = 'none'; this.acc4 = new Float32Array(this.W * this.H * 4);
+    const g = document.createElement('canvas'); g.width = g.height = 256; const gx = g.getContext('2d'), gr = gx.createRadialGradient(128, 128, 10, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(255,190,131,0.44)'); gr.addColorStop(0.38, 'rgba(255,212,166,0.24)'); gr.addColorStop(0.7, 'rgba(255,228,204,0.08)'); gr.addColorStop(1, 'rgba(249,250,250,0)');
+    gx.fillStyle = gr; gx.fillRect(0, 0, 256, 256); this.glow = g;
+  }
+  initBox(){ const w = Math.min(250, Math.round(this.cw * 0.46)), h = Math.min(390, Math.round(this.ch * 0.56)); this.box = { w, h, x: Math.round((this.cw - w) * 0.54), y: Math.round((this.ch - h) * 0.46) }; this.applyBox(); }
+  applyBox(){
+    const B = this.box, cw = this.cw, ch = this.ch, pad = 12;
+    B.w = Math.max(110, Math.min(B.w, cw - pad * 2)); B.h = Math.max(130, Math.min(B.h, ch - pad * 2));
+    B.x = Math.max(pad, Math.min(B.x, cw - B.w - pad)); B.y = Math.max(pad, Math.min(B.y, ch - B.h - pad));
+    Object.assign(this.frame.style, { left: B.x + 'px', top: B.y + 'px', width: B.w + 'px', height: B.h + 'px' });
+    const x1 = B.x, y1 = B.y, x2 = B.x + B.w, y2 = B.y + B.h;
+  }
+  setDark(d){ if (d === this.dark) return; this.dark = d; if (this.host) { this.host.style.setProperty('--fl-ink', d ? 'rgba(232,236,247,.9)' : 'rgba(24,34,58,.85)'); this.host.style.setProperty('--fl-paper', d ? 'rgba(5,7,13,.75)' : 'rgba(234,236,239,.75)'); } }
+  zoom(){ const r = this.host.getBoundingClientRect().width; return r > 0 && this.cw > 0 ? r / this.cw : 1; }
+  bindPointer(){
+    let st = null;
+    this.frame.addEventListener('pointerdown', e => { e.stopPropagation(); this.mode = e.target.dataset && e.target.dataset.handle || 'move'; st = { px: e.clientX, py: e.clientY, ...this.box }; try { this.frame.setPointerCapture(e.pointerId); } catch (_) {} });
+    this.frame.addEventListener('pointermove', e => {
+      if (!this.mode) return; e.stopPropagation();
+      const k = this.zoom(), dx = (e.clientX - st.px) / k, dy = (e.clientY - st.py) / k, B = this.box, m = this.mode;
+      if (m === 'move') { B.x = st.x + dx; B.y = st.y + dy; }
+      else {
+        if (m.includes('e')) B.w = Math.max(110, st.w + dx);
+        if (m.includes('s')) B.h = Math.max(130, st.h + dy);
+        if (m.includes('w')) { const w = Math.max(110, st.w - dx); B.x = st.x + (st.w - w); B.w = w; }
+        if (m.includes('n')) { const h = Math.max(130, st.h - dy); B.y = st.y + (st.h - h); B.h = h; }
+      }
+      this.applyBox();
+    });
+    const end = e => { this.mode = null; try { this.frame.releasePointerCapture(e.pointerId); } catch (_) {} };
+    this.frame.addEventListener('pointerup', end); this.frame.addEventListener('pointercancel', end);
+    let drag = null;
+    this.cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; this.cv.style.cursor = 'grabbing'; try { this.cv.setPointerCapture(e.pointerId); } catch (_) {} });
+    this.cv.addEventListener('pointermove', e => {
+      if (!drag) return; const k = this.zoom(), dx = (e.clientX - drag.x) / k, dy = (e.clientY - drag.y) / k; drag = { x: e.clientX, y: e.clientY };
+      this.theta -= 2 * Math.PI * dx / this.ch; this.phi = Math.max(Math.PI * 0.22, Math.min(Math.PI * 0.46, this.phi - 2 * Math.PI * dy / this.ch));
+    });
+    const stop = () => { drag = null; this.cv.style.cursor = 'grab'; };
+    this.cv.addEventListener('pointerup', stop); this.cv.addEventListener('pointercancel', stop);
+    this.dragging = () => !!drag;
+  }
+  tick(dt){
+    const prev = this.theta;
+    if (!this.reduce && !this.dragging()) this.theta -= dt * 4.2 * 2 * Math.PI / 60;
+    if (!this.reduce) this.acc += dt;
+    this.fill.style.width = Math.min(this.acc / FL_HOLD * 100, 100).toFixed(1) + '%';
+    if (this.acc >= FL_HOLD) { this.acc = 0; this.next(); }
+    if (this.isMorph) { this.mt += dt; const pr = Math.min(this.mt / FL_MORPH, 1); this.morph = pr; if (pr >= 1) { this.commit(); this.isMorph = false; } }
+    const k = Math.min(1, dt * 3); this.cx += (this.tx - this.cx) * k; this.cy += (this.ty - this.cy) * k;
+    this.time += this.reduce ? 0 : dt;
+    this.draw(); this.placeTag();
+  }
+  placeTag(){
+    if (!this._anc) return; const ax = this._anc[0], ay = this._anc[1], cw = this.cw, ch = this.ch;
+    const bw = this.hud.offsetWidth || 180, bh = this.hud.offsetHeight || 44;
+    let right = ax + 64 + bw < cw - 8; if (this._side !== undefined && Math.abs((ax + 64 + bw) - (cw - 8)) < 24) right = this._side; this._side = right;
+    const bx = Math.max(8, Math.min(cw - bw - 8, right ? ax + 64 : ax - 64 - bw)), by = Math.max(8, Math.min(ch - bh - 8, ay - 74 - bh / 2)), ey = by + bh / 2, ex = right ? ax + 34 : ax - 34;
+    this.hud.style.transform = 'translate(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px)';
+    this.leadL.setAttribute('points', ax.toFixed(1) + ',' + ay.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1) + ' ' + (right ? bx : bx + bw).toFixed(1) + ',' + ey.toFixed(1));
+    this.leadD.setAttribute('cx', ax.toFixed(1)); this.leadD.setAttribute('cy', ay.toFixed(1)); this.leadR.setAttribute('cx', ax.toFixed(1)); this.leadR.setAttribute('cy', ay.toFixed(1));
+  }
+  draw(){
+    const W = this.W, H = this.H, d = this.d, A = this.acc4, sc = Math.min((H / FL_FRUSTUM) * 1.5, W / (W < 600 * d ? 4.3 : 2.9)), mu = this.morph;
+    const th = this.theta + this.cx * 0.55, ph = Math.max(Math.PI * 0.2, Math.min(Math.PI * 0.48, this.phi + this.cy * 0.14 + (this.reduce ? 0 : Math.sin(this.time * 0.45) * 0.035)));
+    const sp = Math.sin(ph), cp = Math.cos(ph), sth = Math.sin(th), cth = Math.cos(th);
+    const rx = cth, rz = -sth, ux = -cp * sth, uy = sp, uz = -cp * cth, ox = W / 2 + this.cx * 14 * d, oy = H / 2 + this.cy * 10 * d, ty = 0.15;
+    const PX = (x, z) => ox + (x * rx + z * rz) * sc, PY = (x, y, z) => oy - (x * ux + (y - ty) * uy + z * uz) * sc;
+    this._anc = [PX(0.85, 0.55) / d, PY(0.85, 0.2, 0.55) / d];
+    const ca = this.cvA.getContext('2d'); ca.setTransform(1, 0, 0, 1, 0, 0); ca.clearRect(0, 0, W, H);
+    const ax = 0.15, ay = -0.94, az = 0.15, hs = 2.3;
+    const p0x = PX(ax - hs, az - hs), p0y = PY(ax - hs, ay, az - hs);
+    ca.setTransform((PX(ax + hs, az - hs) - p0x) / 256, (PY(ax + hs, ay, az - hs) - p0y) / 256, (PX(ax - hs, az + hs) - p0x) / 256, (PY(ax - hs, ay, az + hs) - p0y) / 256, p0x, p0y);
+    ca.drawImage(this.glow, 0, 0);
+    A.fill(0);
+    const fx1 = -1e9, fy1 = -1e9, fx2 = 1e9, fy2 = 1e9;
+    const blend = (o, r, g, b, a) => { const k = 1 - a; A[o] = r * a + A[o] * k; A[o + 1] = g * a + A[o + 1] * k; A[o + 2] = b * a + A[o + 2] * k; A[o + 3] = a + A[o + 3] * k; };
+    const line = (P, Cc, Ct, S, n, op, fixed) => {
+      for (let v = 0; v < n; v += 2) {
+        const m = Math.max(0, Math.min(1, (mu - S[v] * 0.22) / 0.78)), e = m * m * m * (m * (m * 6 - 15) + 10), a = op * (1 - 0.55 * Math.sin(e * Math.PI));
+        const i0 = v * 3, i1 = i0 + 3, T = P.tp, Q = P.p;
+        const x0 = Q[i0] + (T[i0] - Q[i0]) * e, y0 = Q[i0 + 1] + (T[i0 + 1] - Q[i0 + 1]) * e, z0 = Q[i0 + 2] + (T[i0 + 2] - Q[i0 + 2]) * e;
+        const x1 = Q[i1] + (T[i1] - Q[i1]) * e, y1 = Q[i1 + 1] + (T[i1 + 1] - Q[i1 + 1]) * e, z1 = Q[i1 + 2] + (T[i1 + 2] - Q[i1 + 2]) * e;
+        const sx0 = PX(x0, z0), sy0 = PY(x0, y0, z0), sx1 = PX(x1, z1), sy1 = PY(x1, y1, z1);
+        let c0, c1;
+        if (fixed) { c0 = FL_TBOT; c1 = FL_TTOP; } else { c0 = [0, 1, 2].map(k => Cc[i0 + k] + (Ct[i0 + k] - Cc[i0 + k]) * e); c1 = [0, 1, 2].map(k => Cc[i1 + k] + (Ct[i1 + k] - Cc[i1 + k]) * e); }
+        const steps = Math.max(1, Math.ceil(Math.max(Math.abs(sx1 - sx0), Math.abs(sy1 - sy0))));
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps, px = (sx0 + (sx1 - sx0) * t) | 0, py = (sy0 + (sy1 - sy0) * t) | 0;
+          if (px < 0 || py < 0 || px >= W || py >= H) continue;
+          blend((py * W + px) * 4, c0[0] + (c1[0] - c0[0]) * t, c0[1] + (c1[1] - c0[1]) * t, c0[2] + (c1[2] - c0[2]) * t, a);
+        }
+      }
+    };
+    const C = this.col; line(C, C.c, C.tc, C.s, FL_COL * FL_STEPS * 2, 0.36, false);
+    const U = this.up; line(U, null, null, U.s, FL_UP * 2, 0.16, true);
+    const splat = (sx, sy, D, r, g, b, a, gi, go) => {
+      const inF = sx >= fx1 && sx <= fx2 && sy >= fy1 && sy <= fy2, gain = inF ? gi : go, rad = D / 2;
+      const x0 = Math.max(0, Math.floor(sx - rad)), x1 = Math.min(W - 1, Math.ceil(sx + rad)), y0 = Math.max(0, Math.floor(sy - rad)), y1 = Math.min(H - 1, Math.ceil(sy + rad));
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+        const q = Math.hypot(x + 0.5 - sx, y + 0.5 - sy) / D; if (q > 0.5) continue;
+        const soft = inF ? flSmooth(0.5, inF === true ? 0.24 : 0, q) : flSmooth(0.5, 0, q), al = Math.min(soft * a * gain, 1);
+        if (al > 0.003) blend((y * W + x) * 4, r, g, b, al);
+      }
+    };
+    const S = this.st;
+    for (let i = 0; i < FL_STATIC; i++) {
+      const m = Math.max(0, Math.min(1, (mu - S.s[i] * 0.25) / 0.75)), e = m * m * m * (m * (m * 6 - 15) + 10), o = i * 3, Q = S.p, T = S.tp;
+      const x = Q[o] + (T[o] - Q[o]) * e, z = Q[o + 2] + (T[o + 2] - Q[o + 2]) * e, y = Q[o + 1] + (T[o + 1] - Q[o + 1]) * e + Math.sin(e * Math.PI) * 0.2 * (0.35 + S.s[i]);
+      if (this.dark && i < FL_CORE) { const L = (i & 3) ? [0.86, 0.89, 0.96] : [0.69, 0.75, 0.94]; splat(PX(x, z), PY(x, y, z), S.size[i] * d, L[0], L[1], L[2], S.a[i], 1.18, 0.75); }
+      else splat(PX(x, z), PY(x, y, z), S.size[i] * d, S.c[o] + (S.tc[o] - S.c[o]) * e, S.c[o + 1] + (S.tc[o + 1] - S.c[o + 1]) * e, S.c[o + 2] + (S.tc[o + 2] - S.c[o + 2]) * e, S.a[i], 1.18, 0.75);
+    }
+    const R = this.ri, time = this.time;
+    for (let i = 0; i < FL_RISE; i++) {
+      const tt = (R.ph[i] + time * R.sp[i]) % 1, fade = flSmooth(0, 0.1, tt) * (1 - flSmooth(0.45, 1, tt)); if (fade < 0.01) continue;
+      const m = Math.max(0, Math.min(1, (mu - R.s[i] * 0.25) / 0.75)), e = m * m * m * (m * (m * 6 - 15) + 10), o = i * 3, Q = R.p, T = R.tp, h = tt * R.max[i];
+      const x = Q[o] + (T[o] - Q[o]) * e, z = Q[o + 2] + (T[o + 2] - Q[o + 2]) * e, y = Q[o + 1] + (T[o + 1] - Q[o + 1]) * e + h + Math.sin(e * Math.PI) * 0.26 * R.s[i];
+      let r, g, b;
+      if (R.acc[i]) { r = 0.94; g = 0.39; b = 0.19; }
+      else { const nh = Math.min(h / 1.45, 1); if (nh < 0.5) { const k = nh * 2; r = 0.16 + 0.16 * k; g = 0.25 + 0.2 * k; b = 0.54 + 0.41 * k; } else { const k = (nh - 0.5) * 2; r = 0.32 + 0.26 * k; g = 0.45 + 0.23 * k; b = 0.95 + 0.03 * k; } }
+      splat(PX(x, z), PY(x, y, z), R.size[i] * d, r, g, b, fade * (R.acc[i] ? 0.72 : 0.8), 1.25, 0.45);
+    }
+    const px = this.img.data, n = W * H;
+    for (let i = 0, o = 0; i < n; i++, o += 4) {
+      const a = A[o + 3]; if (a <= 0.002) { px[o + 3] = 0; continue; }
+      px[o] = Math.min(255, A[o] / a * 255); px[o + 1] = Math.min(255, A[o + 1] / a * 255); px[o + 2] = Math.min(255, A[o + 2] / a * 255); px[o + 3] = a * 255;
+    }
+    this.octx.putImageData(this.img, 0, 0);
+    const c = this.ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
+    c.drawImage(this.cvA, 0, 0); c.drawImage(this.off, 0, 0);
+  }
+}
+
+
+function themeStore(v){ try { if (v === undefined) return window.localStorage.getItem('so-mode') === 'dark'; window.localStorage.setItem('so-mode', v ? 'dark' : 'light'); } catch (_) { return false; } }
+function themeInit(c){
+  c.state = Object.assign({ dark: themeStore(), menu: false }, c.state || {});
+  c.rootRef = el => {
+    if (!el || el === c._root) return; c._root = el;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const items = el.querySelectorAll('.rv,.rv-img,.rv-f');
+    const bleedFit = () => { const vw = document.documentElement.clientWidth; el.querySelectorAll('.bleed,.wide-bleed').forEach(b => { const p = b.classList.contains('wide-bleed') ? b.parentElement : b, r = p.getBoundingClientRect(), side = b.dataset.side; const e = b.classList.contains('wide-bleed') ? r.left + parseFloat(getComputedStyle(p).paddingLeft || 0) : (side === 'l' ? r.left : vw - r.right); b.style.setProperty('--edge', Math.max(0, e) + 'px'); }); };
+    bleedFit(); window.addEventListener('resize', bleedFit); if ('ResizeObserver' in window) { c._bro = new ResizeObserver(bleedFit); c._bro.observe(el); }
+    if (!reduce && 'IntersectionObserver' in window) {
+      el.classList.add('anim');
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      items.forEach((n, i) => { const sib = n.parentElement ? Array.prototype.indexOf.call(n.parentElement.children, n) : 0; n.style.transitionDelay = Math.min(sib, 5) * 0.06 + 's'; n.classList.add('wait'); io.observe(n); });
+      el.querySelectorAll('section > div:first-child, section > div > div:first-child').forEach(d => { const s = d.getAttribute('style') || ''; if (d.children.length || s.indexOf('JetBrains Mono') < 0 || s.indexOf('uppercase') < 0) return; d.classList.add('eb'); const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); o.unobserve(e.target); } }), { threshold: 0.5 }); o.observe(d); });
+      c._io = io;
+    }
+    const bar = el.querySelector('.prog');
+    const onScroll = () => { const se = document.scrollingElement || document.documentElement, max = se.scrollHeight - se.clientHeight; if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, se.scrollTop / max) : 0) + ')'; };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); c._onScroll = onScroll;
+  };
+  const un = c.componentWillUnmount ? c.componentWillUnmount.bind(c) : null;
+  c.componentWillUnmount = () => { if (c._io) c._io.disconnect(); if (c._onScroll) window.removeEventListener('scroll', c._onScroll); if (un) un(); };
+}
+function themeVals(c){
+  const dark = !!c.state.dark, menu = !!c.state.menu;
+  return {
+    root: c.rootRef, mode: dark ? 'dark' : 'light', isDark: dark, isLight: !dark,
+    modeLabel: dark ? 'Switch to light mode' : 'Switch to dark mode',
+    toggleMode: () => { themeStore(!c.state.dark); c.setState({ dark: !c.state.dark }); },
+    menuCls: menu ? 'mmenu open' : 'mmenu', menuOpen: menu, menuLabel: menu ? 'Close menu' : 'Open menu',
+    toggleMenu: () => c.setState({ menu: !c.state.menu }), closeMenu: () => c.setState({ menu: false })
+  };
+}
+
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { open: 0 }; this.view = new FocusView(); this.lensRef = el => { if (el && el !== this._lens) { this._lens = el; this.view.mount(el); } }; themeInit(this); }
+  componentWillUnmount(){ this.view.unmount(); }
+  renderVals() {
+    const { open, dark } = this.state; this.view.setDark(!!dark);
+    return { ...themeVals(this),
+      sym: SYM.map(c => ({ x: c[0], y: c[1], r: c[2] })),
+      lens: this.lensRef,
+      steps: STEPS, principles: PRINCIPLES,
+      faq: FAQ.map((f, i) => ({ ...f, n: '0' + (i + 1), open: open === i, sign: open === i ? '−' : '+', pbg: open === i ? 'var(--ink)' : 'transparent', pfg: open === i ? 'var(--bg)' : 'var(--ink)', toggle: () => this.setState({ open: open === i ? -1 : i }) }))
+    };
+  }
+}
+</script>
+<script src="/assets/preact.min.js"></script>
+<script src="/assets/dc.js"></script>
+</body>
+</html>
