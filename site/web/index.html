@@ -502,7 +502,7 @@ class FocusView {
     this.cvA = document.createElement('canvas'); this.off = document.createElement('canvas'); this.small = document.createElement('canvas');
     this.cv = mk('canvas', 'position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none');
     this.cv.setAttribute('role', 'img'); this.cv.setAttribute('aria-label', 'Illustrative 3D spatial transcriptomics tissue made of about 210,000 points. Drag to orbit.');
-    mk('div', 'position:absolute;inset:0;z-index:6;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.85\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\'/%3E%3C/svg%3E")');
+    /* grain overlay removed (Atreya, 29 Dec): it showed as a pale box */
     host.style.setProperty('--fl-ink', this.dark ? 'rgba(232,236,247,.9)' : 'rgba(24,34,58,.85)'); host.style.setProperty('--fl-paper', this.dark ? 'rgba(5,7,13,.75)' : 'rgba(234,236,239,.75)'); const ink = 'var(--fl-ink)';
     this.frame = mk('div', 'display:none;position:absolute;z-index:8;border:1.5px solid ' + ink + ';cursor:move;touch-action:none;user-select:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)');
     this.frame.title = 'Drag to move · drag corners to resize';
@@ -655,7 +655,7 @@ class FocusView {
     this.small.width = Math.max(1, Math.round(this.W / 8)); this.small.height = Math.max(1, Math.round(this.H / 8));
     this.ctx = this.cv.getContext('2d'); this.octx = this.off.getContext('2d'); this.img = this.gl ? null : this.octx.createImageData(this.W, this.H); this.canFilter = typeof this.ctx.filter === 'string' && (this.ctx.filter = 'blur(1px)', this.ctx.filter === 'blur(1px)'); this.ctx.filter = 'none'; this.acc4 = this.gl ? null : new Float32Array(this.W * this.H * 4);
     const g = document.createElement('canvas'); g.width = g.height = 256; const gx = g.getContext('2d'), gr = gx.createRadialGradient(128, 128, 10, 128, 128, 128);
-    gr.addColorStop(0, 'rgba(255,190,131,0.44)'); gr.addColorStop(0.38, 'rgba(255,212,166,0.24)'); gr.addColorStop(0.7, 'rgba(255,228,204,0.08)'); gr.addColorStop(1, 'rgba(249,250,250,0)');
+    gr.addColorStop(0, 'rgba(5,7,13,0.34)'); gr.addColorStop(0.38, 'rgba(5,7,13,0.18)'); gr.addColorStop(0.7, 'rgba(5,7,13,0.06)'); gr.addColorStop(1, 'rgba(5,7,13,0)');
     gx.fillStyle = gr; gx.fillRect(0, 0, 256, 256); this.glow = g;
   }
   initBox(){ const w = Math.min(250, Math.round(this.cw * 0.46)), h = Math.min(390, Math.round(this.ch * 0.56)); this.box = { w, h, x: Math.round((this.cw - w) * 0.54), y: Math.round((this.ch - h) * 0.46) }; this.applyBox(); }
@@ -723,7 +723,7 @@ class FocusView {
     const PX = (x, z) => ox + (x * rx + z * rz) * sc, PY = (x, y, z) => oy - (x * ux + (y - ty) * uy + z * uz) * sc;
     this._anc = [PX(0.85, 0.55) / d, PY(0.85, 0.2, 0.55) / d];
     const ca = this.cvA.getContext('2d'); ca.setTransform(1, 0, 0, 1, 0, 0); ca.clearRect(0, 0, W, H);
-    const ax = 0.15, ay = -0.94, az = 0.15, hs = 2.3;
+    const ax = 0.15, ay = -0.94, az = 0.15, hs = 1.75;
     const p0x = PX(ax - hs, az - hs), p0y = PY(ax - hs, ay, az - hs);
     ca.setTransform((PX(ax + hs, az - hs) - p0x) / 256, (PY(ax + hs, ay, az - hs) - p0y) / 256, (PX(ax - hs, az + hs) - p0x) / 256, (PY(ax - hs, ay, az + hs) - p0y) / 256, p0x, p0y);
     ca.drawImage(this.glow, 0, 0);
