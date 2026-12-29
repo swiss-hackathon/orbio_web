@@ -459,7 +459,7 @@ const FAQ = [
   { q: 'Is SPACEORBIO a clinical or medical diagnostic tool?', a: 'No. SPACEORBIO is a preclinical research and orbital mission-planning software platform and is not intended for clinical diagnosis or patient treatment.' }
 ];
 // Spatial transcriptomics cube (ported from Atreya's Three.js version to a 2D canvas so it runs on the canvas page)
-const FL_STATIC = 67500, FL_CORE = 33000, FL_RISE = 144000, FL_COL = 680, FL_STEPS = 6, FL_UP = 920, FL_FRUSTUM = 5.6, FL_MORPH = 2.2, FL_HOLD = 3;
+const FL_STATIC = 67500, FL_CORE = 33000, FL_RISE = 144000, FL_COL = 680, FL_STEPS = 6, FL_UP = 920, FL_FRUSTUM = 5.6, FL_MORPH = 2.2, FL_HOLD = 7;
 const FL_NAMES = ['Cortical Folds', 'Intestinal Villi', 'Hepatic Lobule', 'Tumor Organoid', 'Bilateral Lobes'];
 function flLin(h){ return [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }); }
 const FL_WARM = flLin('#FFE5C2'), FL_ORANGE = flLin('#FF6A28'), FL_VERM = flLin('#C93D24'), FL_COOL = flLin('#3D4A82'), FL_MIDA = flLin('#18223A'), FL_MIDB = flLin('#283A6E'), FL_TBOT = flLin('#2C438A'), FL_TTOP = flLin('#8EA7FA');
@@ -520,7 +520,7 @@ class FocusView {
     this.label = mk('span', 'font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600', this.hud);
     const track = mk('span', 'display:block;width:100%;min-width:120px;height:2px;background:rgba(128,138,160,.25);border-radius:2px;overflow:hidden', this.hud);
     this.fill = mk('span', 'display:block;width:0;height:100%;background:linear-gradient(90deg,#FF6A28,#5273F2)', track);
-    this.reduce = false; // Atreya (29 Dec): always rotate and change shape every 3 s, even when the OS asks for reduced motion
+    this.reduce = false; // Atreya (29 Dec): always rotate and change shape every 7 s, even when the OS asks for reduced motion
     this.alloc(); this.gen = 0; this.isMorph = false; this.mt = 0; this.acc = 0; this.time = 0;
     this.fillTargets(flAnchors(0, 1001), 1001); this.commit(); this.setLabel(0, 0);
     this.resize(); this.initBox();
@@ -698,7 +698,7 @@ class FocusView {
   tick(dt){
     const prev = this.theta;
     if (!this.reduce && !this.dragging()) this.theta -= dt * 4.2 * 2 * Math.PI / 60;
-    if (!this.reduce) this.acc += (this._raw || dt); // real time, so slow devices still change shape every 3 s
+    if (!this.reduce) this.acc += (this._raw || dt); // real time, so slow devices still change shape on time
     this.fill.style.width = Math.min(this.acc / FL_HOLD * 100, 100).toFixed(1) + '%';
     if (this.acc >= FL_HOLD) { this.acc = 0; this.next(); }
     if (this.isMorph) { this.mt += dt; const pr = Math.min(this.mt / FL_MORPH, 1); this.morph = pr; if (pr >= 1) { this.commit(); this.isMorph = false; } }
