@@ -520,7 +520,7 @@ class FocusView {
     this.label = mk('span', 'font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600', this.hud);
     const track = mk('span', 'display:block;width:100%;min-width:120px;height:2px;background:rgba(128,138,160,.25);border-radius:2px;overflow:hidden', this.hud);
     this.fill = mk('span', 'display:block;width:0;height:100%;background:linear-gradient(90deg,#FF6A28,#5273F2)', track);
-    this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.reduce = false; // Atreya (29 Dec): always rotate and change shape every 3 s, even when the OS asks for reduced motion
     this.alloc(); this.gen = 0; this.isMorph = false; this.mt = 0; this.acc = 0; this.time = 0;
     this.fillTargets(flAnchors(0, 1001), 1001); this.commit(); this.setLabel(0, 0);
     this.resize(); this.initBox();
@@ -533,7 +533,7 @@ class FocusView {
     this.visible = true;
     if ('IntersectionObserver' in window) { this.io = new IntersectionObserver(es => { this.visible = es[0].isIntersecting; }); this.io.observe(host); }
     let last = performance.now();
-    const loop = (t) => { const dt = Math.min((t - last) / 1000, 0.05); last = t; if (this.visible) this.tick(dt); this.raf = requestAnimationFrame(loop); };
+    const loop = (t) => { this._raw = Math.min((t - last) / 1000, 0.25); const dt = Math.min((t - last) / 1000, 0.05); last = t; if (this.visible) this.tick(dt); this.raf = requestAnimationFrame(loop); };
     this.raf = requestAnimationFrame(loop);
   }
   unmount(){ cancelAnimationFrame(this.raf); window.removeEventListener('resize', this.onResize); window.removeEventListener('pointermove', this.onMove); if (this.io) this.io.disconnect(); if (this.ro) this.ro.disconnect(); }
@@ -698,7 +698,7 @@ class FocusView {
   tick(dt){
     const prev = this.theta;
     if (!this.reduce && !this.dragging()) this.theta -= dt * 4.2 * 2 * Math.PI / 60;
-    if (!this.reduce) this.acc += dt;
+    if (!this.reduce) this.acc += (this._raw || dt); // real time, so slow devices still change shape every 3 s
     this.fill.style.width = Math.min(this.acc / FL_HOLD * 100, 100).toFixed(1) + '%';
     if (this.acc >= FL_HOLD) { this.acc = 0; this.next(); }
     if (this.isMorph) { this.mt += dt; const pr = Math.min(this.mt / FL_MORPH, 1); this.morph = pr; if (pr >= 1) { this.commit(); this.isMorph = false; } }
